@@ -1,0 +1,31 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  titulo="Página no encontrada | AXIORD"
+  descripcion="La página solicitada no existe en AXIORD."
+  activa=""
+  temaHeader="oscuro"
+>
+  <section class="min-h-[80svh] bg-profundo text-menta flex items-center justify-center px-6 pt-28 pb-20">
+    <div class="text-center max-w-xl space-y-6">
+      <p class="eyebrow text-salvia">ERROR 404</p>
+      <h1 class="font-editorial text-6xl sm:text-7xl leading-none">
+        Ruta <em class="text-salvia">no encontrada.</em>
+      </h1>
+      <p class="text-menta/75">
+        La dirección que buscas no existe o fue movida. Puedes regresar a la
+        portada de AXIORD.
+      </p>
+      <div class="pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-menta text-profundo eyebrow hover:bg-salvia transition-colors"
+        >
+          ← Volver al inicio
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

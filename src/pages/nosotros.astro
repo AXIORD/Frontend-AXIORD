@@ -1,0 +1,108 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { SplitText } from "@/components/reactbits/SplitText";
+import { capacidades, pilares } from "@/content/sitio";
+---
+
+<Layout
+  titulo="Nosotros | AXIORD"
+  descripcion="Conoce el origen de AXIORD: seis analistas de sistemas de Cañete, Perú, enfocados en análisis riguroso y aplicativos web a medida."
+  activa="nosotros"
+  temaHeader="claro"
+>
+  <section class="bg-menta text-profundo pt-32 lg:pt-40 pb-20 px-6 lg:px-10 bg-blueprint-light">
+    <div class="max-w-[92rem] mx-auto">
+      <p class="eyebrow text-verde mb-5">NOSOTROS · CAÑETE, PERÚ</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-7">
+          <h1 class="font-editorial text-6xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em]">
+            <SplitText text="Axioma" immediate client:load />
+            <br />
+            <span class="italic text-verde">
+              <SplitText text="y orden." delay={0.16} immediate client:load />
+            </span>
+          </h1>
+          <p class="mt-8 text-lg sm:text-xl text-vegetal/90 leading-relaxed max-w-[46ch]">
+            Seis analistas de sistemas fundamos AXIORD en Cañete, Perú. Nuestro
+            nombre reúne dos ideas que orientan todo lo que hacemos: comprender
+            lo esencial del negocio y darle una estructura sostenible en la web.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="rounded-2xl overflow-hidden border border-verde/25 aspect-[4/3] shadow-xl bg-bosque">
+            <img
+              src="/origen.webp"
+              alt="Arquitectura en piedra y metal representando estructura y orden"
+              width="800"
+              height="600"
+              class="w-full h-full object-cover"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bosque text-menta py-20 lg:py-28 px-6 lg:px-10">
+    <div class="max-w-[92rem] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-salvia/20">
+        <div>
+          <p class="eyebrow text-salvia mb-3">NUESTROS PRINCIPIOS</p>
+          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[0.95]">
+            Lo que no negociamos <em class="text-salvia">en cada proyecto.</em>
+          </h2>
+        </div>
+        <a href="/proyectos/" class="eyebrow text-salvia hover:text-menta underline underline-offset-4">
+          Ver metodología paso a paso →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
+        {pilares.map((pilar) => (
+          <article
+            data-reveal
+            class="rounded-2xl border border-salvia/20 bg-profundo/60 p-7 space-y-4"
+          >
+            <p class="eyebrow text-salvia">{pilar.etiqueta}</p>
+            <h3 class="font-editorial italic text-3xl text-menta">{pilar.titulo}</h3>
+            <p class="text-sm text-menta/80 leading-relaxed">{pilar.detalle}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-menta text-profundo py-20 lg:py-28 px-6 lg:px-10">
+    <div class="max-w-[92rem] mx-auto">
+      <p class="eyebrow text-verde mb-3">ALCANCE TÉCNICO</p>
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[0.95] mb-12">
+        Del proceso diario <em class="text-verde">al aplicativo web.</em>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {capacidades.map((cap) => (
+          <article
+            data-reveal
+            class="rounded-2xl border border-verde/25 bg-salvia/15 p-7 flex flex-col justify-between gap-5"
+          >
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                {cap.etiquetas.map((t) => (
+                  <span class="px-2.5 py-0.5 rounded-full border border-verde/30 font-mono text-[11px] uppercase text-vegetal">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <h3 class="font-editorial text-3xl text-profundo mb-2">{cap.titulo}</h3>
+              <p class="text-vegetal/85 leading-relaxed">{cap.descripcion}</p>
+            </div>
+            <p class="eyebrow text-verde pt-3 border-t border-verde/20">
+              ENTREGABLE: {cap.entregable}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

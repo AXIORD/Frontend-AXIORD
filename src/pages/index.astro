@@ -1,0 +1,480 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { SplitText } from "@/components/reactbits/SplitText";
+import { ScrollVelocity } from "@/components/reactbits/ScrollVelocity";
+import { Magnet } from "@/components/reactbits/Magnet";
+import { PilaresRotativos } from "@/components/interactive/PilaresRotativos";
+import { SolicitudesShowcase } from "@/components/interactive/SolicitudesShowcase";
+import { EquipoGrid } from "@/components/interactive/EquipoGrid";
+import {
+  capacidades,
+  etapas,
+  integrantes,
+  manifiestoTexto,
+  pilares,
+  preguntasFrecuentes,
+} from "@/content/sitio";
+
+const palabrasManifiesto = manifiestoTexto.split(" ");
+
+const temaTarjeta: Record<string, string> = {
+  profundo: "bg-profundo text-menta border-salvia/20",
+  bosque: "bg-bosque text-menta border-salvia/25",
+  vegetal: "bg-vegetal text-menta border-salvia/30",
+  verde: "bg-verde text-menta border-menta/30",
+};
+---
+
+<Layout
+  titulo="AXIORD | Análisis de sistemas y aplicativos web a medida"
+  descripcion="AXIORD es un estudio de análisis de sistemas y desarrollo de aplicativos web a medida en Cañete, Perú, fundado por seis analistas de sistemas."
+  activa="inicio"
+  temaHeader="oscuro"
+>
+  <!-- 1. HERO ARQUITECTÓNICO DIVIDIDO 50/50 (Full-bleed, sin cajas genéricas) -->
+  <section
+    id="inicio"
+    data-cta-label="Explorar capacidades"
+    data-cta-href="/#capacidades"
+    class="relative min-h-[100svh] bg-profundo text-menta grid grid-cols-1 lg:grid-cols-12 overflow-hidden"
+  >
+    <!-- Left Architectural Editorial Column -->
+    <div class="lg:col-span-6 relative z-10 flex flex-col justify-between pt-28 md:pt-32 pb-8 px-6 sm:px-10 lg:px-14 border-b lg:border-b-0 lg:border-r border-salvia/15 bg-blueprint-dark">
+      <div class="flex items-center justify-between eyebrow text-salvia/80">
+        <span>01 — ANÁLISIS &amp; SOFTWARE</span>
+        <span>CAÑETE, PERÚ</span>
+      </div>
+
+      <div class="py-12 lg:py-16 space-y-7 max-w-xl">
+        <h1 class="font-editorial font-normal tracking-[-0.03em] leading-[0.88] text-menta text-[clamp(3.6rem,6.8vw,6.8rem)]">
+          <SplitText text="Del proceso" immediate client:load />
+          <br />
+          <span class="italic text-salvia">
+            <SplitText text="al sistema exacto." delay={0.18} immediate client:load />
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-menta/75 leading-relaxed max-w-[42ch]">
+          Seis analistas de sistemas convertimos las operaciones reales de tu
+          empresa en aplicativos web claros, veloces y hechos a medida.
+        </p>
+
+        <div class="pt-3 flex flex-wrap items-center gap-5">
+          <Magnet client:load>
+            <a
+              href="/#contacto"
+              class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-menta text-profundo eyebrow hover:bg-salvia transition-colors"
+            >
+              <span>Iniciar un proyecto</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </Magnet>
+
+          <a
+            href="/#demo"
+            class="eyebrow text-salvia hover:text-menta underline underline-offset-8 decoration-salvia/40 transition-colors"
+          >
+            Probar demo en vivo
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-salvia/15 flex items-center justify-between gap-4 eyebrow text-salvia/70">
+        <span>06 FUNDADORES · 1 EQUIPO</span>
+        <span>DESLIZAR ↓</span>
+      </div>
+    </div>
+
+    <!-- Right Full-Bleed Sculptural Visual Column -->
+    <div class="lg:col-span-6 relative min-h-[48svh] lg:min-h-[100svh] bg-bosque overflow-hidden">
+      <img
+        src="/portada.webp"
+        alt="Escultura arquitectónica de AXIORD en metal cepillado y vidrio esmeralda"
+        width="1200"
+        height="1200"
+        class="w-full h-full object-cover object-center"
+        fetchpriority="high"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-profundo/80 via-profundo/15 to-profundo/35"
+      ></div>
+
+      <!-- Quiet architectural caption anchored bottom-right -->
+      <div class="absolute bottom-7 inset-x-6 sm:inset-x-10 flex items-end justify-between gap-4 border-t border-salvia/25 pt-4">
+        <div>
+          <p class="eyebrow text-salvia">AXIOMA &amp; ORDEN</p>
+          <p class="font-editorial italic text-xl sm:text-2xl text-menta mt-0.5">
+            Ingeniería web sin intermediarios
+          </p>
+        </div>
+        <span class="eyebrow text-menta/75 hidden sm:inline">EST. PERÚ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MANIFESTO INSET (Dark Forest Rounded Card + Word-by-Word Scroll Reveal) -->
+  <section
+    id="manifiesto"
+    data-escena
+    data-cta-label="Conocer nuestros pilares"
+    data-cta-href="/#pilares"
+    class="bg-menta px-3 sm:px-5 lg:px-7 py-4"
+  >
+    <div
+      data-inset-stage
+      class="relative rounded-[1.75rem] lg:rounded-[2.25rem] bg-bosque text-menta overflow-hidden px-6 sm:px-10 lg:px-16 py-24 lg:py-36 border border-salvia/15"
+    >
+      <div class="absolute inset-0 bg-blueprint-dark opacity-60 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- 4 Staggered Editorial Studio Photographs (Sonder Our Ethos layout, xl+ to avoid overlap) -->
+      <figure
+        data-parallax="-28"
+        class="hidden xl:block absolute top-10 left-10 w-44 aspect-[4/5] rounded-xl overflow-hidden border border-salvia/20 opacity-85 shadow-2xl"
+      >
+        <img src="/origen.webp" alt="" width="400" height="500" loading="lazy" class="w-full h-full object-cover" />
+      </figure>
+
+      <figure
+        data-parallax="32"
+        class="hidden xl:block absolute top-14 right-10 w-52 aspect-[4/3] rounded-xl overflow-hidden border border-salvia/20 opacity-85 shadow-2xl"
+      >
+        <img src="/proceso.webp" alt="" width="480" height="360" loading="lazy" class="w-full h-full object-cover" />
+      </figure>
+
+      <figure
+        data-parallax="-24"
+        class="hidden xl:block absolute bottom-10 left-12 w-48 aspect-[4/3] rounded-xl overflow-hidden border border-salvia/20 opacity-80 shadow-2xl"
+      >
+        <img src="/arquitectura.webp" alt="" width="480" height="360" loading="lazy" class="w-full h-full object-cover" />
+      </figure>
+
+      <figure
+        data-parallax="26"
+        class="hidden xl:block absolute bottom-12 right-12 w-48 aspect-[3/2] rounded-xl overflow-hidden border border-salvia/20 opacity-85 shadow-2xl"
+      >
+        <img src="/equipo.webp" alt="" width="480" height="320" loading="lazy" class="w-full h-full object-cover" />
+      </figure>
+
+      <!-- Centered Word-by-Word Scroll Reveal Statement -->
+      <div class="relative z-10 max-w-3xl mx-auto text-center py-8 lg:py-16">
+        <div class="inline-flex items-center gap-3 mb-8">
+          <span class="h-px w-8 bg-salvia/50" aria-hidden="true"></span>
+          <p class="eyebrow text-salvia">NUESTRO PROPÓSITO</p>
+          <span class="h-px w-8 bg-salvia/50" aria-hidden="true"></span>
+        </div>
+
+        <p
+          data-manifesto-reveal
+          class="font-editorial text-[clamp(2rem,4.4vw,4rem)] leading-[1.14] tracking-[-0.025em] text-menta"
+        >
+          {palabrasManifiesto.map((palabra, i) => (
+            <span data-word class="inline-block mr-[0.26em] will-change-opacity">
+              {i === 0 || i === 1 ? <em class="text-salvia">{palabra}</em> : palabra}
+            </span>
+          ))}
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="/nosotros/"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-salvia/35 text-menta eyebrow hover:bg-menta hover:text-profundo transition-colors"
+          >
+            Leer nuestra historia →
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact photo strip for mobile & tablet (< xl) -->
+      <div class="xl:hidden relative z-10 mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <img src="/origen.webp" alt="" class="rounded-xl aspect-[4/3] object-cover border border-salvia/20" loading="lazy" />
+        <img src="/proceso.webp" alt="" class="rounded-xl aspect-[4/3] object-cover border border-salvia/20" loading="lazy" />
+        <img src="/arquitectura.webp" alt="" class="rounded-xl aspect-[4/3] object-cover border border-salvia/20" loading="lazy" />
+        <img src="/equipo.webp" alt="" class="rounded-xl aspect-[4/3] object-cover border border-salvia/20" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STICKY ROTARY PILLARS (Sonder "What We're Built On" style) -->
+  <section id="pilares" class="bg-menta text-profundo">
+    <PilaresRotativos pilares={pilares} client:visible />
+  </section>
+
+  <!-- MARQUEE RIBBON (React Bits ScrollVelocity) -->
+  <div class="bg-profundo text-menta py-5 border-y border-salvia/20">
+    <ScrollVelocity
+      texts={[
+        "ANÁLISIS DE SISTEMAS",
+        "APLICATIVOS WEB A MEDIDA",
+        "SEIS ANALISTAS FUNDADORES",
+        "CAÑETE, PERÚ",
+        "AXIOMA Y ORDEN",
+      ]}
+      className="font-editorial italic text-2xl sm:text-3xl tracking-tight text-menta/90"
+      client:visible
+    />
+  </div>
+
+  <!-- 4. STACKING METHODOLOGY CARDS (Sonder Artists Stacking Cards style) -->
+  <section
+    id="proceso"
+    data-cta-label="Ver capacidades"
+    data-cta-href="/#capacidades"
+    class="bg-menta text-profundo py-20 lg:py-28 px-4 sm:px-6 lg:px-10"
+  >
+    <div class="max-w-[92rem] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 lg:mb-20" data-reveal>
+        <div>
+          <p class="eyebrow text-verde mb-3">CÓMO TRABAJAMOS</p>
+          <h2 class="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-[-0.03em]">
+            Del problema real <br />
+            <em class="text-verde">al sistema en marcha.</em>
+          </h2>
+        </div>
+        <p class="text-vegetal/85 max-w-[38ch] text-base sm:text-lg leading-relaxed">
+          Cuatro etapas claras donde cada decisión técnica responde a un objetivo
+          verificable con las personas que usarán la solución.
+        </p>
+      </div>
+
+      <div class="space-y-8 lg:space-y-12 pb-6">
+        {etapas.map((etapa, idx) => (
+          <article
+            data-stack-card
+            class:list={[
+              "lg:sticky rounded-[1.75rem] border p-7 sm:p-10 lg:p-14 shadow-[0_24px_60px_rgba(5,31,32,0.22)] will-change-transform",
+              temaTarjeta[etapa.tema],
+            ]}
+            style={`top: ${5.5 + idx * 1.15}rem;`}
+          >
+            <!-- Card Top Metadata Split -->
+            <div class="flex items-center justify-between pb-6 mb-8 border-b border-salvia/20">
+              <span class="eyebrow text-salvia">ETAPA {etapa.numero} / 04</span>
+              <span class="eyebrow text-menta/75">METODOLOGÍA AXIORD</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div class="lg:col-span-7 space-y-6">
+                <p class="font-editorial italic text-salvia text-lg sm:text-xl">
+                  {etapa.subtitulo}
+                </p>
+                <h3 class="font-editorial text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em] text-menta">
+                  {etapa.nombre}
+                </h3>
+                <p class="text-menta/85 text-base sm:text-lg leading-relaxed max-w-[46ch]">
+                  {etapa.descripcion}
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  {etapa.entregables.map((item) => (
+                    <span class="px-3.5 py-1.5 rounded-full border border-salvia/35 bg-profundo/25 eyebrow text-menta/90">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-salvia/25 bg-profundo/40">
+                  <img
+                    src={etapa.imagen}
+                    alt={`Etapa ${etapa.numero}: ${etapa.nombre}`}
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CAPABILITIES EDITORIAL DIRECTORY (Sonder Styles Table style) -->
+  <section
+    id="capacidades"
+    data-cta-label="Probar aplicativo de ejemplo"
+    data-cta-href="/#demo"
+    class="bg-menta text-profundo py-20 lg:py-28 px-6 lg:px-10 border-t border-verde/20"
+  >
+    <div class="max-w-[92rem] mx-auto">
+      <div class="grid grid-cols-12 items-end pb-5 border-b border-verde/30 eyebrow text-verde/80">
+        <div class="col-span-12 md:col-span-3">ENFOQUE</div>
+        <div class="hidden md:block md:col-span-6 text-center">
+          LO QUE CONSTRUIMOS BAJO UN MISMO EQUIPO
+        </div>
+        <div class="hidden md:block md:col-span-3 text-right">ENTREGABLE &amp; EQUIPO</div>
+      </div>
+
+      <div class="divide-y divide-verde/25 border-b border-verde/30">
+        {capacidades.map((cap) => (
+          <a
+            href="/#contacto"
+            class="group grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 py-7 lg:py-10 transition-colors hover:bg-verde/[0.06] px-2 -mx-2 rounded-lg"
+          >
+            <!-- Left: 3 Scope Pills -->
+            <div class="md:col-span-3 flex flex-wrap gap-1.5">
+              {cap.etiquetas.map((tag) => (
+                <span class="px-2.5 py-1 rounded-full border border-verde/30 text-[11px] font-mono uppercase tracking-wider text-vegetal group-hover:border-profundo group-hover:text-profundo transition-colors">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <!-- Center: Oversized Editorial Title -->
+            <div class="md:col-span-6 md:text-center">
+              <h3 class="font-editorial uppercase text-3xl sm:text-4xl lg:text-5xl tracking-[-0.02em] text-profundo group-hover:italic group-hover:text-verde transition-all">
+                {cap.titulo}
+              </h3>
+              <p class="text-sm text-vegetal/80 mt-2 max-w-[44ch] md:mx-auto">
+                {cap.descripcion}
+              </p>
+            </div>
+
+            <!-- Right: Deliverable + Team Member Badges -->
+            <div class="md:col-span-3 flex md:flex-col items-center md:items-end justify-between gap-2">
+              <span class="eyebrow text-verde">{cap.entregable}</span>
+              <div class="flex -space-x-2" aria-label="Especialistas asignados">
+                {cap.especialistas.map((num) => (
+                  <span class="w-8 h-8 rounded-full bg-profundo text-menta border-2 border-menta flex items-center justify-center font-mono text-[10px]">
+                    A{num}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE PRODUCT SHOWCASE (Dark Rounded Inset) -->
+  <section
+    id="demo"
+    data-cta-label="Conocer a los 6 fundadores"
+    data-cta-href="/#equipo"
+    class="bg-menta px-3 sm:px-5 lg:px-7 py-6"
+  >
+    <div class="rounded-[1.75rem] lg:rounded-[2.25rem] bg-bosque text-menta px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border border-salvia/20">
+      <div class="max-w-[92rem] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-4 space-y-5" data-reveal>
+            <p class="eyebrow text-salvia">EJEMPLO DE PRODUCTO</p>
+            <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[0.94] tracking-[-0.03em]">
+              Software que <em class="text-salvia">se siente</em> natural.
+            </h2>
+            <p class="text-menta/80 text-base leading-relaxed">
+              No diseñamos pantallas decorativas: construimos aplicativos
+              responsivos pensados para registrar, revisar y resolver el trabajo
+              diario sin fricción entre áreas.
+            </p>
+            <p class="eyebrow text-salvia/80 pt-2">
+              PRUEBA SELECCIONAR UNA SOLICITUD, CAMBIAR SU ESTADO O ALTERNAR A VISTA MÓVIL →
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <SolicitudesShowcase client:visible />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TEAM: SEIS FUNDADORES (Deep Forest Canvas + SpotlightCards) -->
+  <section
+    id="equipo"
+    data-cta-label="Iniciar conversación"
+    data-cta-href="/#contacto"
+    class="bg-profundo text-menta py-24 lg:py-32 px-6 lg:px-10 mt-10"
+  >
+    <div class="max-w-[92rem] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-14 lg:mb-20">
+        <div class="lg:col-span-7 space-y-5" data-reveal>
+          <p class="eyebrow text-salvia">NUESTRO EQUIPO · 06 INTEGRANTES</p>
+          <h2 class="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.92] tracking-[-0.03em]">
+            Seis analistas, <br />
+            <em class="text-salvia">una misma visión.</em>
+          </h2>
+          <p class="text-menta/80 text-base sm:text-lg leading-relaxed max-w-[46ch]">
+            Somos seis analistas de sistemas de Cañete, Perú. En AXIORD
+            trabajamos directamente contigo desde el análisis inicial hasta la
+            entrega final, sin intermediarios.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="rounded-2xl overflow-hidden border border-salvia/25 aspect-[16/10] bg-bosque">
+            <img
+              src="/equipo.webp"
+              alt="Mesa de trabajo y bocetos de diseño de sistemas del equipo AXIORD"
+              width="900"
+              height="560"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <EquipoGrid integrantes={integrantes} client:visible />
+
+      <div class="mt-10 text-center">
+        <a
+          href="/equipo/"
+          class="inline-flex items-center gap-2 eyebrow text-salvia hover:text-menta underline underline-offset-4 transition-colors"
+        >
+          Ver página completa del equipo →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ EDITORIAL (Sonder "Got a question?" style) -->
+  <section
+    id="preguntas"
+    data-cta-label="Escríbenos"
+    data-cta-href="/#contacto"
+    class="bg-menta text-profundo py-24 lg:py-32 px-6 lg:px-10"
+  >
+    <div class="max-w-[92rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28" data-reveal>
+        <p class="eyebrow text-verde mb-4">PREGUNTAS FRECUENTES</p>
+        <h2 class="font-editorial italic uppercase text-5xl sm:text-6xl lg:text-7xl leading-[0.92] tracking-[-0.03em] text-profundo">
+          ¿Tienes alguna pregunta?
+        </h2>
+        <p class="text-vegetal/85 mt-6 max-w-[34ch] text-base leading-relaxed">
+          Respuestas directas sobre cómo analizamos, cotizamos y construimos
+          aplicativos web con nuestro equipo de seis analistas.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 space-y-3.5">
+        {preguntasFrecuentes.map((item, idx) => (
+          <details
+            name="axiord-faq"
+            open={idx === 0}
+            class="axiord-faq group rounded-2xl border border-verde/25 bg-salvia/20 open:bg-salvia/30 transition-colors"
+          >
+            <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none">
+              <span class="font-medium text-base sm:text-lg text-profundo">
+                {item.pregunta}
+              </span>
+              <span
+                class="faq-plus shrink-0 w-8 h-8 rounded-full border border-verde/30 flex items-center justify-center text-xl leading-none text-profundo transition-transform duration-300"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <div class="px-6 pb-6 text-vegetal/90 text-sm sm:text-base leading-relaxed max-w-[60ch]">
+              {item.respuesta}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

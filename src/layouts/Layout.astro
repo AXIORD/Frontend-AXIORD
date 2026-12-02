@@ -1,0 +1,92 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/cormorant-garamond/600-italic.css";
+import "@fontsource/syne/600.css";
+import "@fontsource/syne/700.css";
+import "@fontsource/syne/800.css";
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/600.css";
+import "@fontsource/dm-sans/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@/styles/global.css";
+
+import Header from "@/components/astro/Header.astro";
+import Footer from "@/components/astro/Footer.astro";
+import Preloader from "@/components/astro/Preloader.astro";
+import { sitio } from "@/content/sitio";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  activa?: string;
+  temaHeader?: "claro" | "oscuro";
+}
+
+const {
+  titulo = "AXIORD | Análisis de sistemas y aplicativos web a medida",
+  descripcion = sitio.descripcion,
+  activa = "inicio",
+  temaHeader = "claro",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://axiord.pe");
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#051F20" />
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content="/portada.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{titulo}</title>
+    <ClientRouter />
+  </head>
+  <body class="bg-menta text-profundo selection:bg-verde selection:text-menta">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+    <Preloader />
+    <Header activa={activa} tema={temaHeader} />
+
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Persistent Contextual Floating CTA (appears after hero on desktop/tablet) -->
+    <a
+      id="floating-cta"
+      href="/#contacto"
+      data-default-label="Conversemos"
+      data-default-href="/#contacto"
+      class="hidden sm:inline-flex fixed bottom-5 left-1/2 -translate-x-1/2 z-40 items-center gap-3 px-5 py-3 rounded-full bg-profundo text-menta border border-salvia/35 shadow-[0_14px_34px_rgba(5,31,32,0.38)] hover:bg-bosque hover:border-menta/60 transition-colors duration-300 opacity-0 invisible pointer-events-none"
+    >
+      <span class="w-1.5 h-1.5 rounded-full border border-salvia" aria-hidden="true"></span>
+      <span id="floating-cta-label" class="eyebrow text-menta whitespace-nowrap">
+        Conversemos
+      </span>
+      <span class="w-1.5 h-1.5 rounded-full border border-salvia" aria-hidden="true"></span>
+    </a>
+
+    <script>
+      import { initAxiordMotion } from "@/scripts/motion";
+      document.addEventListener("astro:page-load", () => {
+        initAxiordMotion();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+  tema?: "claro" | "oscuro";
+}
+const { class: className = "w-8 h-8", tema = "claro" } = Astro.props;
+const oscuro = tema === "oscuro";
+const primario = oscuro ? "#DAF1DE" : "#051F20";
+const acento = oscuro ? "#8EB69B" : "#235347";
+---
+
+<svg
+  class={className}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <!-- Primary architectural A-frame (optically balanced Swiss geometry) -->
+  <path
+    d="M28.5 10H35.5L54 54H45.2L32 20.8L18.8 54H10L28.5 10Z"
+    fill={primario}
+  />
+  <!-- Integrated structural crossbar flush with right pillar, open left axis -->
+  <path
+    d="M27.4 39.5H39.5L42.3 46.5H24.6L27.4 39.5Z"
+    fill={acento}
+  />
+</svg>
