@@ -1,0 +1,204 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { servicios } from "@/data/axiord";
+
+const visualesServicio: Record<string, { src: string; alt: string }> = {
+  analisis: {
+    src: "/media/servicio-analisis.webp",
+    alt: "Análisis de procesos y arquitectura de datos en AXIORD",
+  },
+  aplicativos: {
+    src: "/media/producto-sistema.webp",
+    alt: "Aplicativo web empresarial desarrollado por AXIORD",
+  },
+  portales: {
+    src: "/media/hero-2.webp",
+    alt: "Paneles de gestión y reportes en tiempo real",
+  },
+  integraciones: {
+    src: "/media/servicio-integraciones.webp",
+    alt: "Integraciones de APIs y automatización de flujos",
+  },
+};
+---
+
+<Layout
+  titulo="Servicios | AXIORD"
+  descripcion="Análisis de sistemas, aplicativos web a medida, portales y paneles, e integraciones."
+  activa="servicios"
+  headerTransparent={true}
+>
+  <!-- 1. BANNER FOTOGRÁFICO PROPIO DE SERVICIOS -->
+  <section class="relative min-h-[48vh] w-full flex items-end bg-tinta text-blanco overflow-hidden pt-28 pb-12 sm:pb-16 px-6 sm:px-10">
+    <img
+      src="/media/servicio-analisis.webp"
+      alt="Análisis de sistemas y arquitectura en AXIORD"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(14,18,25,0.9) 0%, rgba(14,18,25,0.65) 55%, rgba(14,18,25,0.3) 100%), linear-gradient(180deg, rgba(14,18,25,0.45) 0%, rgba(14,18,25,0.72) 100%);"
+    ></div>
+
+    <div class="relative z-10 max-w-[82rem] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-blanco/65">
+          Servicios · Ingeniería de Software
+        </p>
+        <h1 class="font-display font-extrabold text-[clamp(2.5rem,5.5vw,4.6rem)] leading-[0.98] tracking-[-0.03em] text-blanco">
+          Sistemas diseñados para operar sin fricción.
+        </h1>
+      </div>
+      <div class="lg:col-span-4 space-y-4">
+        <p class="text-sm sm:text-base text-blanco/80 leading-relaxed">
+          Alcance claro, arquitectura ordenada y pantallas pensadas para tu equipo.
+        </p>
+        <nav aria-label="Ir a servicio" class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-bold">
+          {servicios.map((s) => (
+            <a href={`#${s.id}`} class="text-blanco/70 hover:text-blanco transition-colors">
+              {s.numero} {s.titulo}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BLOQUES AMPLIOS ALTERNADOS ESTILO AUTONO -->
+  {servicios.map((s, idx) => {
+    const oscuro = idx % 2 === 1;
+    const imagenDerecha = idx % 2 === 0;
+    const visual = visualesServicio[s.id] ?? visualesServicio.aplicativos;
+
+    return (
+      <section
+        id={s.id}
+        class:list={[
+          "scroll-mt-20 py-20 sm:py-28 px-6 sm:px-10",
+          oscuro ? "bg-tinta text-blanco" : idx === 2 ? "bg-papel text-tinta" : "bg-blanco text-tinta",
+        ]}
+      >
+        <div class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div
+            class:list={[
+              "lg:col-span-5 space-y-7",
+              imagenDerecha ? "lg:order-1" : "lg:order-2",
+            ]}
+            data-reveal
+          >
+            <div class="space-y-3">
+              <span
+                class:list={[
+                  "block font-display font-extrabold text-5xl sm:text-7xl leading-none tracking-tight",
+                  oscuro ? "text-blanco/15" : "text-tinta/12",
+                ]}
+              >
+                {s.numero}
+              </span>
+              <h2
+                class:list={[
+                  "font-display font-extrabold text-3xl sm:text-5xl leading-[1.02]",
+                  oscuro ? "text-blanco" : "text-tinta",
+                ]}
+              >
+                {s.titulo}
+              </h2>
+            </div>
+
+            <p
+              class:list={[
+                "text-base sm:text-lg leading-relaxed",
+                oscuro ? "text-blanco/75" : "text-grafito",
+              ]}
+            >
+              {s.descripcion}
+            </p>
+
+            <div
+              class:list={[
+                "pt-5 border-t space-y-4",
+                oscuro ? "border-blanco/15" : "border-borde",
+              ]}
+            >
+              <div>
+                <p
+                  class:list={[
+                    "text-[11px] font-bold uppercase tracking-[0.2em] mb-1",
+                    oscuro ? "text-blanco/50" : "text-grafito/75",
+                  ]}
+                >
+                  Ideal para
+                </p>
+                <p
+                  class:list={[
+                    "text-sm font-semibold",
+                    oscuro ? "text-blanco" : "text-tinta",
+                  ]}
+                >
+                  {s.idealPara}
+                </p>
+              </div>
+
+              <div>
+                <p
+                  class:list={[
+                    "text-[11px] font-bold uppercase tracking-[0.2em] mb-2",
+                    oscuro ? "text-blanco/50" : "text-grafito/75",
+                  ]}
+                >
+                  Entregables
+                </p>
+                <p
+                  class:list={[
+                    "text-sm font-medium",
+                    oscuro ? "text-blanco/80" : "text-tinta/85",
+                  ]}
+                >
+                  {s.entregables.join("  ·  ")}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <a
+                href="/contacto/"
+                data-magnetic
+                class={
+                  oscuro
+                    ? "inline-flex items-center justify-center px-7 h-11 rounded-full bg-blanco text-tinta text-sm font-bold hover:bg-azul hover:text-blanco transition-colors"
+                    : "inline-flex items-center justify-center px-7 h-11 rounded-full bg-tinta text-blanco text-sm font-bold hover:bg-azul transition-colors"
+                }
+              >
+                Consultar por este servicio →
+              </a>
+            </div>
+          </div>
+
+          <div
+            class:list={[
+              "lg:col-span-7",
+              imagenDerecha ? "lg:order-2" : "lg:order-1",
+            ]}
+          >
+            <div
+              data-reveal-img
+              class:list={[
+                "aspect-[4/3] overflow-hidden rounded-2xl",
+                oscuro ? "bg-negro" : "bg-papel border border-borde",
+              ]}
+            >
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                loading={idx === 0 ? "eager" : "lazy"}
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</Layout>

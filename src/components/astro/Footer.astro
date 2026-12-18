@@ -1,135 +1,59 @@
 ---
-import { capacidades, sitio } from "@/content/sitio";
 import Isotipo from "./Isotipo.astro";
+import { marca, navegacion, servicios } from "@/data/axiord";
 ---
 
-<footer
-  id="contacto"
-  class="relative bg-gradient-to-b from-bosque via-profundo to-profundo text-menta border-t border-salvia/20 overflow-hidden"
->
-  <div class="max-w-[92rem] mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-10">
-    <!-- Top 3-column editorial footer grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pb-16 lg:pb-24 border-b border-salvia/15">
-      <!-- Column 1: Pages -->
-      <div>
-        <p class="eyebrow text-salvia mb-6">( PÁGINAS )</p>
-        <ul class="space-y-2.5">
-          {[
-            { nombre: "Inicio", href: "/" },
-            { nombre: "Nosotros", href: "/nosotros/" },
-            { nombre: "Proceso", href: "/proyectos/" },
-            { nombre: "Equipo", href: "/equipo/" },
-          ].map((item) => (
+<footer class="bg-blanco text-tinta border-t border-borde">
+  <div class="max-w-[82rem] mx-auto px-6 sm:px-10 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-borde">
+      <div class="md:col-span-5 space-y-4">
+        <a href="/" class="inline-flex items-center gap-3">
+          <Isotipo class="w-7 text-tinta" />
+          <span class="font-semibold text-base tracking-[0.28em] uppercase">AXIORD</span>
+        </a>
+        <p class="text-sm text-grafito leading-relaxed max-w-[36ch]">
+          Análisis de sistemas y aplicativos web a medida. {marca.ubicacion}.
+        </p>
+      </div>
+
+      <div class="md:col-span-2 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-grafito">Empresa</p>
+        <ul class="space-y-2.5 text-sm">
+          {navegacion.map((item) => (
             <li>
-              <a
-                href={item.href}
-                class="group inline-flex items-center gap-3 font-editorial text-3xl lg:text-4xl text-menta/90 hover:text-salvia transition-colors"
-              >
-                <span class="relative after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-salvia after:transition-transform after:duration-300 group-hover:after:scale-x-100">
-                  {item.nombre}
-                </span>
+              <a href={item.href} class="text-tinta/80 hover:text-azul transition-colors">
+                {item.label}
               </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <!-- Column 2: Capabilities -->
-      <div>
-        <p class="eyebrow text-salvia mb-6">( CAPACIDADES )</p>
-        <ul class="space-y-3">
-          {capacidades.map((cap) => (
+      <div class="md:col-span-3 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-grafito">Servicios</p>
+        <ul class="space-y-2.5 text-sm">
+          {servicios.map((s) => (
             <li>
-              <a
-                href="/#capacidades"
-                class="group flex items-baseline justify-between gap-4 border-b border-salvia/10 pb-2.5 text-sm font-semibold uppercase tracking-[0.08em] text-menta/90 hover:text-salvia transition-colors"
-              >
-                <span>{cap.titulo}</span>
-                <span class="eyebrow text-salvia/55 group-hover:text-salvia transition-colors">
-                  WEB
-                </span>
+              <a href={`/servicios/#${s.id}`} class="text-tinta/80 hover:text-azul transition-colors">
+                {s.titulo}
               </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <!-- Column 3: Contact + Live Cañete/Peru Time -->
-      <div class="flex flex-col justify-between gap-8">
-        <div>
-          <p class="eyebrow text-salvia mb-6">( CONTACTO )</p>
-
-          <!-- Live Studio Status & Peru Time -->
-          <div class="flex flex-wrap items-center gap-2 mb-6">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-salvia/25 bg-vegetal/50">
-              <span
-                id="axiord-status-dot"
-                class="w-2 h-2 rounded-full bg-salvia animate-pulse"
-                aria-hidden="true"
-              ></span>
-              <span id="axiord-status-text" class="eyebrow text-menta whitespace-nowrap">
-                DISPONIBLE · 09–18
-              </span>
-            </span>
-            <span
-              id="axiord-clock"
-              class="inline-flex items-center px-3.5 py-1.5 rounded-full border border-salvia/20 bg-profundo/60 eyebrow text-salvia whitespace-nowrap"
-            >
-              CAÑETE --:--
-            </span>
-          </div>
-
-          <p class="text-menta/80 text-base leading-relaxed max-w-[32ch] mb-5">
-            ¿Tienes un proceso que necesita orden y un aplicativo web a medida?
-            Conversemos directamente con el equipo.
-          </p>
-
-          <a
-            href={`mailto:${sitio.contacto.correo}?subject=Consulta%20de%20proyecto%20AXIORD`}
-            class="inline-flex items-center gap-2.5 font-editorial italic text-2xl lg:text-3xl text-menta hover:text-salvia transition-colors underline underline-offset-8 decoration-salvia/40 hover:decoration-salvia"
-          >
-            {sitio.contacto.correo}
-          </a>
-        </div>
-
-        <div class="flex items-center justify-between pt-4 border-t border-salvia/15">
-          <div class="eyebrow text-salvia/80">
-            Cañete, Lima · Perú
-          </div>
-          <div class="inline-flex items-center gap-2 text-salvia/80">
-            <Isotipo tema="oscuro" class="w-5 h-5" />
-            <span class="eyebrow">6 Analistas</span>
-          </div>
-        </div>
+      <div class="md:col-span-2 space-y-3 text-sm">
+        <p class="text-xs font-semibold uppercase tracking-widest text-grafito">Contacto</p>
+        <a href={`mailto:${marca.correo}`} class="block font-medium text-tinta hover:text-azul transition-colors break-all">
+          {marca.correo}
+        </a>
+        <p class="text-grafito">{marca.ubicacion}</p>
       </div>
     </div>
 
-    <!-- Monumental Masked Wordmark -->
-    <div class="py-10 lg:py-14 select-none text-center" aria-hidden="true">
-      <div class="wordmark-masked font-editorial font-medium uppercase leading-[0.82] tracking-[-0.03em] text-[clamp(4.6rem,17.5vw,16.5rem)]">
-        AXIORD
-      </div>
-      <p class="eyebrow text-salvia/75 mt-3 tracking-[0.26em]">
-        ANÁLISIS DE SISTEMAS &amp; APLICATIVOS WEB · CAÑETE, PERÚ
-      </p>
-    </div>
-
-    <!-- Bottom Legal & Action Bar -->
-    <div class="pt-6 border-t border-salvia/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-salvia/75">
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-grafito">
       <p>© {new Date().getFullYear()} AXIORD. Todos los derechos reservados.</p>
-
-      <a
-        href={`mailto:${sitio.contacto.correo}?subject=Iniciar%20un%20proyecto`}
-        class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-salvia/35 text-menta hover:bg-menta hover:text-profundo transition-colors eyebrow"
-      >
-        <span class="w-1.5 h-1.5 rounded-full border border-current"></span>
-        <span>Iniciar un proyecto</span>
-        <span class="w-1.5 h-1.5 rounded-full border border-current"></span>
-      </a>
-
-      <a href="#contenido" class="eyebrow hover:text-menta transition-colors">
-        Volver arriba ↑
-      </a>
+      <a href="#contenido" class="hover:text-tinta transition-colors">Volver arriba ↑</a>
     </div>
   </div>
 </footer>

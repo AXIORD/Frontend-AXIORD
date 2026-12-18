@@ -1,0 +1,45 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import type { Integrante } from "@/data/axiord";
+
+interface Props {
+  persona: Integrante;
+  mostrarRol?: boolean;
+}
+
+const { persona, mostrarRol = true } = Astro.props;
+
+const exts = ["jpg", "jpeg", "png", "webp"];
+const ext = exts.find((e) =>
+  fs.existsSync(path.join(process.cwd(), "public", "equipo", `${persona.slug}.${e}`))
+);
+const foto = ext ? `/equipo/${persona.slug}.${ext}` : null;
+---
+
+<figure class="group">
+  <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-papel border border-borde">
+    {foto ? (
+      <img
+        src={foto}
+        alt={`Retrato de ${persona.nombre}`}
+        loading="lazy"
+        class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    ) : (
+      <div class="w-full h-full flex flex-col items-center justify-center gap-2 bg-papel">
+        <span class="font-display font-extrabold text-4xl text-tinta/20 tracking-wider">
+          {persona.iniciales}
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-grafito/50">
+          AXIORD
+        </span>
+      </div>
+    )}
+  </div>
+
+  <figcaption class="pt-4 space-y-0.5">
+    <p class="font-display font-extrabold text-lg text-tinta">{persona.nombre}</p>
+    {mostrarRol && <p class="text-sm text-grafito">{persona.rol}</p>}
+  </figcaption>
+</figure>

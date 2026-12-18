@@ -1,107 +1,224 @@
 ---
+import fs from "node:fs";
+import path from "node:path";
 import Layout from "@/layouts/Layout.astro";
-import { SplitText } from "@/components/reactbits/SplitText";
-import { capacidades, pilares } from "@/content/sitio";
+import { integrantes, marca, valoresAxiord } from "@/data/axiord";
+
+const exts = ["jpg", "jpeg", "png", "webp"];
+const equipo = integrantes.map((p) => {
+  const ext = exts.find((e) =>
+    fs.existsSync(path.join(process.cwd(), "public", "equipo", `${p.slug}.${e}`))
+  );
+  return {
+    ...p,
+    foto: ext ? `/equipo/${p.slug}.${ext}` : null,
+  };
+});
 ---
 
 <Layout
   titulo="Nosotros | AXIORD"
-  descripcion="Conoce el origen de AXIORD: seis analistas de sistemas de Cañete, Perú, enfocados en análisis riguroso y aplicativos web a medida."
+  descripcion="Quiénes somos en AXIORD (Axioma + Orden), nuestros 6 valores y los 6 integrantes."
   activa="nosotros"
-  temaHeader="claro"
+  headerTransparent={true}
 >
-  <section class="bg-menta text-profundo pt-32 lg:pt-40 pb-20 px-6 lg:px-10 bg-blueprint-light">
-    <div class="max-w-[92rem] mx-auto">
-      <p class="eyebrow text-verde mb-5">NOSOTROS · CAÑETE, PERÚ</p>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-        <div class="lg:col-span-7">
-          <h1 class="font-editorial text-6xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em]">
-            <SplitText text="Axioma" immediate client:load />
-            <br />
-            <span class="italic text-verde">
-              <SplitText text="y orden." delay={0.16} immediate client:load />
-            </span>
-          </h1>
-          <p class="mt-8 text-lg sm:text-xl text-vegetal/90 leading-relaxed max-w-[46ch]">
-            Seis analistas de sistemas fundamos AXIORD en Cañete, Perú. Nuestro
-            nombre reúne dos ideas que orientan todo lo que hacemos: comprender
-            lo esencial del negocio y darle una estructura sostenible en la web.
+  <!-- 1. BANNER FOTOGRÁFICO PROPIO DE NOSOTROS -->
+  <section class="relative min-h-[46vh] w-full flex items-end bg-tinta text-blanco overflow-hidden pt-28 pb-12 sm:pb-16 px-6 sm:px-10">
+    <img
+      src="/media/hero-3.webp"
+      alt="Equipo de ingeniería de software AXIORD"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(14,18,25,0.92) 0%, rgba(14,18,25,0.65) 55%, rgba(14,18,25,0.28) 100%), linear-gradient(180deg, rgba(14,18,25,0.42) 0%, rgba(14,18,25,0.74) 100%);"
+    ></div>
+
+    <div class="relative z-10 max-w-[82rem] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-blanco/65">
+          Nosotros · {marca.ubicacion}
+        </p>
+        <h1 class="font-display font-extrabold text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] tracking-[-0.03em] text-blanco">
+          Axioma + Orden.
+        </h1>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-sm sm:text-base text-blanco/80 leading-relaxed max-w-[44ch]">
+          {marca.descripcion}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. IDENTIDAD + VALORES INTERACTIVOS A · X · I · O · R · D -->
+  <section class="bg-papel text-tinta py-14 sm:py-18 px-6 sm:px-10 border-b border-borde">
+    <div class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+        <div class="space-y-1">
+          <p class="font-display font-extrabold text-xl text-tinta">AXI · {marca.axi.origen}</p>
+          <p class="text-sm text-grafito leading-relaxed">{marca.axi.texto}</p>
+        </div>
+        <div class="space-y-1 pt-4 sm:pt-0 lg:pt-4 border-t sm:border-t-0 lg:border-t border-borde">
+          <p class="font-display font-extrabold text-xl text-tinta">ORD · {marca.ord.origen}</p>
+          <p class="text-sm text-grafito leading-relaxed">{marca.ord.texto}</p>
+        </div>
+      </div>
+
+      <!-- Valores interactivos en barra tipográfica limpia A · X · I · O · R · D -->
+      <div id="valores-interactivo" class="lg:col-span-7 space-y-6">
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-grafito">
+            Principios AXIORD
           </p>
+          <span class="font-mono text-[11px] text-grafito/60">Selecciona una letra</span>
         </div>
 
-        <div class="lg:col-span-5">
-          <figure class="rounded-2xl overflow-hidden border border-verde/25 aspect-[4/3] shadow-xl bg-bosque">
-            <img
-              src="/origen.webp"
-              alt="Arquitectura en piedra y metal representando estructura y orden"
-              width="800"
-              height="600"
-              class="w-full h-full object-cover"
-            />
-          </figure>
+        <div class="grid grid-cols-6 border-b border-borde">
+          {valoresAxiord.map((v, i) => {
+            const active = i === 0;
+            return (
+              <button
+                type="button"
+                data-valor-btn
+                aria-pressed={active ? "true" : "false"}
+                aria-label={`${v.letra}: ${v.nombre}`}
+                class:list={[
+                  "py-3.5 text-center font-display font-extrabold text-xl sm:text-2xl border-b-2 transition-colors cursor-pointer",
+                  active
+                    ? "text-tinta border-tinta"
+                    : "text-tinta/30 hover:text-tinta/70 border-transparent",
+                ]}
+              >
+                {v.letra}
+              </button>
+            );
+          })}
+        </div>
+
+        <div class="min-h-[6.5rem] flex items-start pt-1">
+          {valoresAxiord.map((v, i) => (
+            <div data-valor-panel hidden={i !== 0} class="space-y-2 w-full">
+              <div class="flex items-baseline justify-between gap-3">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-tinta">
+                  {v.nombre}
+                </h2>
+                <span class="font-mono text-xs text-grafito/70">{v.raiz}</span>
+              </div>
+              <p class="text-sm sm:text-base text-grafito leading-relaxed max-w-[48ch]">
+                {v.texto}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-bosque text-menta py-20 lg:py-28 px-6 lg:px-10">
-    <div class="max-w-[92rem] mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-salvia/20">
-        <div>
-          <p class="eyebrow text-salvia mb-3">NUESTROS PRINCIPIOS</p>
-          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[0.95]">
-            Lo que no negociamos <em class="text-salvia">en cada proyecto.</em>
+  <!-- 2. EQUIPO UNIFICADO E INTERACTIVO (LOS 6 EN IGUAL PESO) -->
+  <section id="equipo" class="bg-blanco text-tinta py-16 sm:py-24 px-6 sm:px-10 scroll-mt-20">
+    <div id="equipo-interactivo" class="max-w-[82rem] mx-auto space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-grafito">
+            Equipo · 06 Integrantes
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-tinta">
+            Quienes construyen tu sistema
           </h2>
         </div>
-        <a href="/proyectos/" class="eyebrow text-salvia hover:text-menta underline underline-offset-4">
-          Ver metodología paso a paso →
+
+        <a
+          href="/contacto/"
+          data-magnetic
+          class="inline-flex items-center justify-center px-7 h-11 rounded-full bg-tinta text-blanco text-sm font-bold hover:bg-azul transition-colors self-start md:self-auto"
+        >
+          Conversar con nosotros →
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
-        {pilares.map((pilar) => (
-          <article
-            data-reveal
-            class="rounded-2xl border border-salvia/20 bg-profundo/60 p-7 space-y-4"
-          >
-            <p class="eyebrow text-salvia">{pilar.etiqueta}</p>
-            <h3 class="font-editorial italic text-3xl text-menta">{pilar.titulo}</h3>
-            <p class="text-sm text-menta/80 leading-relaxed">{pilar.detalle}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-menta text-profundo py-20 lg:py-28 px-6 lg:px-10">
-    <div class="max-w-[92rem] mx-auto">
-      <p class="eyebrow text-verde mb-3">ALCANCE TÉCNICO</p>
-      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[0.95] mb-12">
-        Del proceso diario <em class="text-verde">al aplicativo web.</em>
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {capacidades.map((cap) => (
-          <article
-            data-reveal
-            class="rounded-2xl border border-verde/25 bg-salvia/15 p-7 flex flex-col justify-between gap-5"
-          >
-            <div>
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                {cap.etiquetas.map((t) => (
-                  <span class="px-2.5 py-0.5 rounded-full border border-verde/30 font-mono text-[11px] uppercase text-vegetal">
-                    {t}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <!-- Lista editorial sin recuadros -->
+        <div class="lg:col-span-6 divide-y divide-borde border-y border-borde">
+          {equipo.map((p, i) => {
+            const active = i === 0;
+            return (
+              <button
+                type="button"
+                data-equipo-btn
+                aria-pressed={active ? "true" : "false"}
+                class:list={[
+                  "w-full text-left py-4 transition-all flex items-center justify-between gap-4 cursor-pointer",
+                  active
+                    ? "pl-2 text-tinta"
+                    : "text-grafito/70 hover:text-tinta",
+                ]}
+              >
+                <span class="flex items-baseline gap-4 min-w-0">
+                  <span
+                    data-equipo-num
+                    class:list={["font-mono text-xs font-bold", active ? "text-tinta" : "text-grafito/55"]}
+                  >
+                    0{i + 1}
                   </span>
-                ))}
+                  <span class="font-display font-extrabold text-xl sm:text-2xl truncate">
+                    {p.nombre}
+                  </span>
+                  <span class="text-xs sm:text-sm text-grafito truncate hidden sm:inline">
+                    — {p.rol}
+                  </span>
+                </span>
+                <span
+                  data-equipo-dot
+                  class:list={["w-2 h-2 rounded-full shrink-0", active ? "bg-azul" : "bg-borde"]}
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        <!-- Retrato limpio sin recuadro -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          {equipo.map((p, i) => (
+            <figure
+              data-equipo-panel
+              hidden={i !== 0}
+              class="w-full max-w-[24rem] space-y-4"
+            >
+              <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-papel">
+                {p.foto ? (
+                  <img
+                    src={p.foto}
+                    alt={`Retrato de ${p.nombre}`}
+                    loading="eager"
+                    class="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div class="w-full h-full bg-tinta text-blanco flex flex-col items-center justify-center gap-2">
+                    <span class="font-display font-extrabold text-5xl tracking-wider text-blanco/85">
+                      {p.iniciales}
+                    </span>
+                    <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-blanco/45">
+                      AXIORD
+                    </span>
+                  </div>
+                )}
               </div>
-              <h3 class="font-editorial text-3xl text-profundo mb-2">{cap.titulo}</h3>
-              <p class="text-vegetal/85 leading-relaxed">{cap.descripcion}</p>
-            </div>
-            <p class="eyebrow text-verde pt-3 border-t border-verde/20">
-              ENTREGABLE: {cap.entregable}
-            </p>
-          </article>
-        ))}
+
+              <figcaption class="flex items-baseline justify-between gap-4">
+                <div>
+                  <h3 class="font-display font-extrabold text-2xl text-tinta">
+                    {p.nombre}
+                  </h3>
+                  <p class="text-sm text-grafito">{p.rol}</p>
+                </div>
+                <span class="font-mono text-xs text-grafito/60">0{i + 1} / 06</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </div>
   </section>

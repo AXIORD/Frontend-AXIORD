@@ -2,28 +2,17 @@
 import Layout from "@/layouts/Layout.astro";
 ---
 
-<Layout
-  titulo="Página no encontrada | AXIORD"
-  descripcion="La página solicitada no existe en AXIORD."
-  activa=""
-  temaHeader="oscuro"
->
-  <section class="min-h-[80svh] bg-profundo text-menta flex items-center justify-center px-6 pt-28 pb-20">
-    <div class="text-center max-w-xl space-y-6">
-      <p class="eyebrow text-salvia">ERROR 404</p>
-      <h1 class="font-editorial text-6xl sm:text-7xl leading-none">
-        Ruta <em class="text-salvia">no encontrada.</em>
-      </h1>
-      <p class="text-menta/75">
-        La dirección que buscas no existe o fue movida. Puedes regresar a la
-        portada de AXIORD.
-      </p>
+<Layout titulo="404 | AXIORD" descripcion="Página no encontrada." activa="" noindex={true}>
+  <section class="min-h-[80svh] bg-blanco text-tinta flex items-center justify-center px-6 pt-20">
+    <div class="text-center space-y-5">
+      <p class="font-mono text-xs uppercase tracking-widest text-azul">Error 404</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl">Página no encontrada.</h1>
       <div class="pt-2">
         <a
           href="/"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-menta text-profundo eyebrow hover:bg-salvia transition-colors"
+          class="inline-flex items-center justify-center px-7 h-11 rounded-full bg-tinta text-blanco text-sm font-bold hover:bg-azul transition-colors"
         >
-          ← Volver al inicio
+          Volver al inicio
         </a>
       </div>
     </div>

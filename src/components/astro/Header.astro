@@ -1,121 +1,96 @@
 ---
 import Isotipo from "./Isotipo.astro";
-import { navIzquierda, navDerecha } from "@/content/sitio";
+import { marca, navegacion } from "@/data/axiord";
 
 interface Props {
   activa?: string;
-  tema?: "claro" | "oscuro";
+  transparente?: boolean;
 }
 
-const { activa = "inicio", tema = "claro" } = Astro.props;
-const todosLosEnlaces = [...navIzquierda, ...navDerecha];
+const { activa = "inicio", transparente = false } = Astro.props;
+const enlaces = navegacion.filter((n) => n.id !== "contacto" && n.id !== "inicio");
 ---
 
 <header
   id="axiord-header"
-  data-tema={tema}
-  class:list={[
-    "axiord-header fixed top-0 inset-x-0 z-50 border-b backdrop-blur-md",
-    tema === "oscuro"
-      ? "bg-profundo/85 text-menta border-salvia/20"
-      : "bg-menta/85 text-profundo border-verde/20",
-  ]}
+  data-transparent={String(transparente)}
+  data-scrolled="false"
+  class="axiord-header fixed top-0 inset-x-0 z-50 h-20"
 >
-  <!-- Desktop Split Header -->
-  <div class="hidden md:grid grid-cols-[1fr_auto_1fr] items-center max-w-[92rem] mx-auto px-6 lg:px-10 h-20">
-    <nav aria-label="Navegación principal izquierda" class="flex items-center gap-7 lg:gap-9">
-      {navIzquierda.map((item) => (
-        <a
-          href={item.href}
-          aria-current={activa === item.id ? "page" : undefined}
-          class:list={[
-            "eyebrow py-2 relative transition-opacity hover:opacity-100",
-            activa === item.id
-              ? "opacity-100 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-current"
-              : "opacity-75",
-          ]}
-        >
-          {item.nombre}
-        </a>
-      ))}
-    </nav>
-
-    <a
-      href="/"
-      aria-label="AXIORD, inicio"
-      class="group inline-flex items-center gap-2.5 px-4 py-1"
-    >
-      <Isotipo tema={tema} class="w-6 h-6 transition-transform duration-300 group-hover:scale-105" />
-      <span class="font-sans text-lg lg:text-[1.15rem] tracking-[0.18em] uppercase font-semibold leading-none">
+  <div class="w-full h-full px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-6">
+    <!-- Marca -->
+    <a href="/" aria-label="AXIORD, inicio" class="inline-flex items-center gap-3 shrink-0 group">
+      <Isotipo class="w-7 text-current transition-transform duration-300 group-hover:scale-105" />
+      <span class="font-display font-extrabold text-lg tracking-[0.2em] uppercase">
         AXIORD
       </span>
     </a>
 
-    <nav aria-label="Navegación principal derecha" class="flex items-center justify-end gap-7 lg:gap-9">
-      {navDerecha.map((item) => (
-        <a
-          href={item.href}
-          aria-current={activa === item.id ? "page" : undefined}
-          class:list={[
-            "eyebrow py-2 relative transition-opacity hover:opacity-100",
-            activa === item.id
-              ? "opacity-100 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-current"
-              : "opacity-75",
-          ]}
-        >
-          {item.nombre}
-        </a>
-      ))}
-    </nav>
-  </div>
+    <!-- Navegación derecha limpia -->
+    <div class="hidden md:flex items-center gap-9">
+      <nav aria-label="Navegación principal" class="flex items-center gap-8">
+        {enlaces.map((item) => {
+          const active = activa === item.id;
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "text-sm font-semibold tracking-[0.01em] transition-opacity",
+                active ? "opacity-100" : "opacity-75 hover:opacity-100",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
 
-  <!-- Mobile Floating Pill Header -->
-  <div class="md:hidden px-4 py-3">
-    <div
-      class:list={[
-        "flex items-center justify-between rounded-full px-4 py-2 border shadow-sm",
-        tema === "oscuro"
-          ? "bg-bosque/95 border-salvia/25 text-menta"
-          : "bg-menta/95 border-verde/25 text-profundo",
-      ]}
-    >
-      <a href="/" aria-label="AXIORD, inicio" class="inline-flex items-center gap-2">
-        <Isotipo tema={tema} class="w-5 h-5" />
-        <span class="font-sans text-sm tracking-[0.18em] uppercase font-semibold">
-          AXIORD
-        </span>
-      </a>
-      <button
-        id="mobile-menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu-panel"
-        aria-label="Abrir menú de navegación"
-        class="w-10 h-10 rounded-full bg-verde text-menta inline-flex flex-col items-center justify-center gap-1.5 transition-transform active:scale-95"
+      <a
+        href="/contacto/"
+        class="header-cta inline-flex items-center justify-center px-6 h-10 rounded-full text-sm font-bold transition-colors"
       >
-        <span class="w-4 h-[1.5px] bg-current transition-transform" data-bar="top"></span>
-        <span class="w-4 h-[1.5px] bg-current transition-transform" data-bar="bottom"></span>
-      </button>
+        Contacto
+      </a>
     </div>
-  </div>
 
-  <!-- Mobile Drawer -->
-  <div
-    id="mobile-menu-panel"
-    hidden
-    class="md:hidden bg-profundo text-menta border-t border-salvia/20 px-6 py-8"
-  >
-    <nav aria-label="Navegación móvil" class="flex flex-col gap-4">
-      {todosLosEnlaces.map((item, idx) => (
-        <a
-          href={item.href}
-          class="mobile-nav-link flex items-baseline justify-between py-2 border-b border-salvia/15 font-editorial text-3xl tracking-tight hover:text-salvia transition-colors"
-        >
-          <span>{item.nombre}</span>
-          <span class="eyebrow text-salvia/70">{String(idx + 1).padStart(2, "0")}</span>
-        </a>
-      ))}
-    </nav>
-    <p class="eyebrow text-salvia/70 mt-6">Análisis de sistemas · Cañete, Perú</p>
+    <!-- Toggle móvil -->
+    <button
+      id="menu-drawer-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="axiord-menu-drawer"
+      aria-label="Abrir menú"
+      class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[6px] cursor-pointer"
+    >
+      <span class="w-5 h-[2px] bg-current transition-transform duration-300" data-bar="top"></span>
+      <span class="w-5 h-[2px] bg-current transition-transform duration-300" data-bar="bottom"></span>
+    </button>
   </div>
 </header>
+
+<div
+  id="axiord-menu-drawer"
+  hidden
+  class="fixed inset-0 z-40 bg-blanco text-tinta pt-28 px-6 pb-10 overflow-y-auto md:hidden"
+>
+  <nav aria-label="Menú móvil" class="flex flex-col divide-y divide-borde">
+    {navegacion.map((item) => (
+      <a
+        href={item.href}
+        data-drawer-link
+        aria-current={activa === item.id ? "page" : undefined}
+        class:list={[
+          "py-5 font-display font-extrabold text-3xl",
+          activa === item.id ? "text-azul" : "text-tinta",
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <div class="mt-10 space-y-1 text-sm text-grafito">
+    <p class="font-semibold text-tinta">{marca.correo}</p>
+    <p>{marca.ubicacion}</p>
+  </div>
+</div>

@@ -4,405 +4,617 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
-let activeLenis: Lenis | null = null;
-let rafCallback: ((time: number) => void) | null = null;
-let clockInterval: number | null = null;
-let mm: gsap.MatchMedia | null = null;
-let introPlayedInSession = false;
+let ctx: gsap.Context | null = null;
+let lenis: Lenis | null = null;
+let cleanups: Array<() => void> = [];
 
 function teardown() {
-  if (rafCallback) {
-    gsap.ticker.remove(rafCallback);
-    rafCallback = null;
-  }
-  if (activeLenis) {
-    activeLenis.destroy();
-    activeLenis = null;
-  }
-  if (mm) {
-    mm.revert();
-    mm = null;
-  }
-  ScrollTrigger.getAll().forEach((st) => st.kill());
-  if (clockInterval !== null) {
-    window.clearInterval(clockInterval);
-    clockInterval = null;
-  }
+  ctx?.revert();
+  ctx = null;
+  lenis?.destroy();
+  lenis = null;
+  cleanups.forEach((fn) => fn());
+  cleanups = [];
+  document.documentElement.style.overflow = "";
 }
 
-function initClock() {
-  const clockEl = document.getElementById("axiord-clock");
-  const statusEl = document.getElementById("axiord-status-text");
-  const dotEl = document.getElementById("axiord-status-dot");
-  if (!clockEl) return;
+function initHeaderScroll() {
+  const header = document.getElementById("axiord-header");
+  if (!header) return;
 
   const update = () => {
-    try {
-      const now = new Date();
-      const timeStr = new Intl.DateTimeFormat("es-PE", {
-        timeZone: "America/Lima",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(now);
-
-      const hourNum = Number(
-        new Intl.DateTimeFormat("en-US", {
-          timeZone: "America/Lima",
-          hour: "2-digit",
-          hour12: false,
-        }).format(now)
-      );
-
-      clockEl.textContent = `CAÑETE ${timeStr}`;
-
-      if (statusEl && dotEl) {
-        const isOpen = hourNum >= 9 && hourNum < 18;
-        statusEl.textContent = isOpen ? "EN LÍNEA · 09–18" : "LUN–VIE · 09–18";
-        dotEl.classList.toggle("bg-salvia", isOpen);
-        dotEl.classList.toggle("bg-menta/50", !isOpen);
-      }
-    } catch {
-      clockEl.textContent = "PERÚ (UTC-5)";
-    }
+    header.dataset.scrolled = window.scrollY > 40 ? "true" : "false";
   };
 
   update();
-  clockInterval = window.setInterval(update, 30_000);
+  window.addEventListener("scroll", update, { passive: true });
+  cleanups.push(() => window.removeEventListener("scroll", update));
 }
 
-function initHeaderAndMenu() {
-  const header = document.getElementById("axiord-header");
-  const toggle = document.getElementById("mobile-menu-toggle");
-  const panel = document.getElementById("mobile-menu-panel");
+function initMenu() {
+  const toggle = document.getElementById("menu-drawer-toggle");
+  const drawer = document.getElementById("axiord-menu-drawer");
+  if (!toggle || !drawer) return;
 
-  if (toggle && panel) {
-    const closeMenu = () => {
-      panel.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-    };
-
-    toggle.onclick = () => {
-      const next = panel.hidden;
-      panel.hidden = !next;
-      toggle.setAttribute("aria-expanded", String(next));
-    };
-
-    panel.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-  }
-
-  if (!header) return;
-  let lastY = window.scrollY;
-  const onScroll = () => {
-    const currentY = window.scrollY;
-    if (panel && !panel.hidden) {
-      header.dataset.hidden = "false";
-      return;
-    }
-    if (currentY > 120 && currentY > lastY + 8) {
-      header.dataset.hidden = "true";
-    } else if (currentY < lastY - 6 || currentY <= 80) {
-      header.dataset.hidden = "false";
-    }
-    lastY = currentY;
+  const setOpen = (open: boolean) => {
+    drawer.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    document.documentElement.style.overflow = open ? "hidden" : "";
   };
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  return () => window.removeEventListener("scroll", onScroll);
-}
+  const onToggle = () => setOpen(drawer.hidden);
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && !drawer.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  };
+  const onResize = () => {
+    if (window.innerWidth >= 768 && !drawer.hidden) setOpen(false);
+  };
 
-function initPreloader(reducedMotion: boolean) {
-  const preloader = document.getElementById("axiord-preloader");
-  if (!preloader || reducedMotion) return;
-
-  const isHome = window.location.pathname === "/" || window.location.pathname === "";
-  if (!isHome || window.location.hash || introPlayedInSession) return;
-  introPlayedInSession = true;
-
-  const leftPanel = preloader.querySelector<HTMLElement>("[data-shutter-left]");
-  const rightPanel = preloader.querySelector<HTMLElement>("[data-shutter-right]");
-  const axi = preloader.querySelector<HTMLElement>("[data-shutter-axi]");
-  const ord = preloader.querySelector<HTMLElement>("[data-shutter-ord]");
-  const axis = preloader.querySelector<HTMLElement>("[data-shutter-axis]");
-  const meta = preloader.querySelector<HTMLElement>("[data-shutter-meta]");
-  const countEl = preloader.querySelector<HTMLElement>("[data-shutter-count]");
-  const hero = document.getElementById("inicio");
-
-  const counter = { val: 0 };
-  const tl = gsap.timeline();
-
-  tl.set(preloader, { autoAlpha: 1, pointerEvents: "auto" });
-  if (leftPanel && rightPanel) {
-    tl.set([leftPanel, rightPanel], { xPercent: 0 });
-  }
-  if (hero) {
-    tl.set(hero, { scale: 1.045, transformOrigin: "center center" });
-  }
-
-  // 1. Central architectural axis line draws cleanly top -> bottom
-  if (axis) {
-    tl.to(axis, { scaleY: 1, duration: 0.72, ease: "expo.inOut" }, 0.08);
-  }
-
-  // 2. AXI emerges from the axis toward left; ORD emerges from the axis toward right
-  if (axi) {
-    tl.fromTo(
-      axi,
-      { xPercent: 115, opacity: 0 },
-      { xPercent: 0, opacity: 1, duration: 0.85, ease: "expo.out" },
-      0.42
-    );
-  }
-  if (ord) {
-    tl.fromTo(
-      ord,
-      { xPercent: -115, opacity: 0 },
-      { xPercent: 0, opacity: 1, duration: 0.85, ease: "expo.out" },
-      0.42
-    );
-  }
-
-  // 3. Quiet coordinates + smooth 00 -> 100 counter
-  if (meta) {
-    tl.to(meta, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.45);
-  }
-  if (countEl) {
-    tl.to(countEl, { opacity: 1, duration: 0.35 }, 0.35).to(
-      counter,
-      {
-        val: 100,
-        duration: 1.45,
-        ease: "power2.inOut",
-        onUpdate: () => {
-          countEl.textContent = String(Math.round(counter.val)).padStart(2, "0");
-        },
-      },
-      0.3
-    );
-  }
-
-  // 4. Axis fades cleanly, then both heavy architectural doors part left & right while Hero settles
-  if (axis) {
-    tl.to(axis, { opacity: 0, duration: 0.25, ease: "power2.in" }, 1.9);
-  }
-  if (leftPanel) {
-    tl.to(leftPanel, { xPercent: -101, duration: 1.05, ease: "expo.inOut" }, 1.98);
-  }
-  if (rightPanel) {
-    tl.to(rightPanel, { xPercent: 101, duration: 1.05, ease: "expo.inOut" }, 1.98);
-  }
-  if (hero) {
-    tl.to(
-      hero,
-      { scale: 1, duration: 1.15, ease: "expo.out", clearProps: "transform" },
-      2.02
-    );
-  }
-
-  tl.set(preloader, { autoAlpha: 0, pointerEvents: "none" }, 3.05);
-}
-
-function initContextualCTA() {
-  const ctaLink = document.getElementById("floating-cta") as HTMLAnchorElement | null;
-  const ctaLabel = document.getElementById("floating-cta-label");
-  if (!ctaLink || !ctaLabel) return;
-
-  const defaultLabel = ctaLink.dataset.defaultLabel || "Conversemos";
-  const defaultHref = ctaLink.dataset.defaultHref || "/#contacto";
-
-  const sections = gsap.utils.toArray<HTMLElement>("[data-cta-label]");
-  sections.forEach((sec) => {
-    ScrollTrigger.create({
-      trigger: sec,
-      start: "top 60%",
-      end: "bottom 40%",
-      onEnter: () => {
-        ctaLabel.textContent = sec.dataset.ctaLabel || defaultLabel;
-        ctaLink.href = sec.dataset.ctaHref || defaultHref;
-      },
-      onEnterBack: () => {
-        ctaLabel.textContent = sec.dataset.ctaLabel || defaultLabel;
-        ctaLink.href = sec.dataset.ctaHref || defaultHref;
-      },
-    });
+  toggle.addEventListener("click", onToggle);
+  window.addEventListener("keydown", onKey);
+  window.addEventListener("resize", onResize);
+  drawer.querySelectorAll("a").forEach((a) => {
+    const onLink = () => setOpen(false);
+    a.addEventListener("click", onLink);
+    cleanups.push(() => a.removeEventListener("click", onLink));
   });
 
-  // Show floating CTA only after scrolling past hero, and hide before footer
-  const hero = document.getElementById("inicio");
-  const footer = document.querySelector("footer");
-  const showCta = () =>
-    gsap.to(ctaLink, { autoAlpha: 1, y: 0, pointerEvents: "auto", duration: 0.3 });
-  const hideCta = () =>
-    gsap.to(ctaLink, { autoAlpha: 0, y: 16, pointerEvents: "none", duration: 0.25 });
+  cleanups.push(() => {
+    toggle.removeEventListener("click", onToggle);
+    window.removeEventListener("keydown", onKey);
+    window.removeEventListener("resize", onResize);
+  });
+}
 
-  if (hero) {
-    ScrollTrigger.create({
-      trigger: hero,
-      start: "bottom 75%",
-      onEnter: showCta,
-      onLeaveBack: hideCta,
+function initHeroCarousel() {
+  const root = document.getElementById("hero-carousel");
+  if (!root) return;
+
+  const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-slide]"));
+  const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-hero-dot]"));
+  if (slides.length <= 1) return;
+
+  let current = 0;
+  let timer: number | null = null;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const goTo = (index: number) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.style.opacity = active ? "1" : "0";
+      slide.style.transform = active && !reduced ? "scale(1)" : "scale(1.03)";
+      slide.setAttribute("aria-hidden", String(!active));
     });
-  } else {
-    showCta();
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.dataset.active = String(active);
+      dot.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  const start = () => {
+    if (reduced) return;
+    stop();
+    timer = window.setInterval(() => goTo(current + 1), 5500);
+  };
+
+  const stop = () => {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  };
+
+  goTo(0);
+  start();
+
+  dots.forEach((dot, i) => {
+    const onClick = () => {
+      goTo(i);
+      start();
+    };
+    dot.addEventListener("click", onClick);
+    cleanups.push(() => dot.removeEventListener("click", onClick));
+  });
+
+  cleanups.push(stop);
+}
+
+function animateHeroEnter(delay = 0) {
+  const items = gsap.utils.toArray<HTMLElement>("[data-hero-enter]");
+  if (!items.length) return;
+  gsap.fromTo(
+    items,
+    { opacity: 0, y: 24 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.75,
+      stagger: 0.1,
+      delay,
+      ease: "power3.out",
+      clearProps: "transform",
+    }
+  );
+}
+
+function runPreloader(reduced: boolean) {
+  const overlay = document.getElementById("axiord-preloader");
+  const iso = document.getElementById("axiord-preloader-iso");
+  const accent = document.getElementById("axiord-preloader-accent");
+  const word = document.getElementById("axiord-preloader-word");
+
+  let alreadyEntered = false;
+  try {
+    alreadyEntered = sessionStorage.getItem("axiord_entered") === "1";
+  } catch {
+    alreadyEntered = true;
   }
 
-  if (footer) {
-    ScrollTrigger.create({
-      trigger: footer,
-      start: "top 88%",
-      onEnter: hideCta,
-      onLeaveBack: showCta,
+  if (!overlay || overlay.style.display === "none" || alreadyEntered || reduced) {
+    if (overlay) overlay.style.display = "none";
+    if (!reduced) animateHeroEnter(0.05);
+    return;
+  }
+
+  document.documentElement.style.overflow = "hidden";
+
+  const finish = () => {
+    try {
+      sessionStorage.setItem("axiord_entered", "1");
+    } catch {
+      /* noop */
+    }
+    overlay.style.display = "none";
+    document.documentElement.style.overflow = "";
+  };
+
+  gsap.set(iso, { opacity: 0, scale: 0.82, rotate: -6, transformOrigin: "50% 50%" });
+  gsap.set(accent, { opacity: 0, x: -18, y: 12 });
+
+  const tl = gsap.timeline({ onComplete: finish });
+  tl.to(iso, {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    duration: 0.55,
+    ease: "power3.out",
+  })
+    .to(
+      accent,
+      {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        duration: 0.42,
+        ease: "power3.out",
+      },
+      "-=0.25"
+    )
+    .to(
+      word,
+      {
+        opacity: 1,
+        y: 0,
+        letterSpacing: "0.24em",
+        duration: 0.5,
+        ease: "power3.out",
+      },
+      "-=0.25"
+    )
+    .to([iso, word], {
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.25,
+      delay: 0.2,
+      ease: "power2.in",
+    })
+    .to(
+      overlay,
+      {
+        clipPath: "inset(0 0 100% 0)",
+        duration: 0.65,
+        ease: "power4.inOut",
+      },
+      "-=0.1"
+    )
+    .add(() => animateHeroEnter(0), "-=0.35");
+
+  const failsafe = window.setTimeout(() => {
+    if (overlay.style.display !== "none") {
+      tl.kill();
+      finish();
+    }
+  }, 2800);
+
+  cleanups.push(() => {
+    window.clearTimeout(failsafe);
+    tl.kill();
+  });
+}
+
+function initMagneticButtons(reduced: boolean) {
+  if (reduced || window.matchMedia("(pointer: coarse)").matches) return;
+
+  const targets = document.querySelectorAll<HTMLElement>(
+    "[data-magnetic], .header-cta"
+  );
+
+  targets.forEach((el) => {
+    const strength = Number(el.dataset.magneticStrength ?? "0.28");
+
+    const onMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * strength;
+      const y = (e.clientY - rect.top - rect.height / 2) * strength;
+      gsap.to(el, { x, y, duration: 0.32, ease: "power3.out" });
+    };
+
+    const onLeave = () => {
+      gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" });
+    };
+
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
+    cleanups.push(() => {
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+    });
+  });
+}
+
+function initProcesoInteractivo(reduced: boolean) {
+  const root = document.getElementById("proceso-interactivo");
+  if (!root) return;
+
+  const btns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-proceso-btn]"));
+  const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-proceso-panel]"));
+  const prevBtn = root.querySelector<HTMLButtonElement>("[data-proceso-prev]");
+  const nextBtn = root.querySelector<HTMLButtonElement>("[data-proceso-next]");
+  const counter = root.querySelector<HTMLElement>("[data-proceso-counter]");
+  if (!btns.length || !panels.length) return;
+
+  let current = 0;
+
+  const select = (index: number, animate = true) => {
+    current = (index + btns.length) % btns.length;
+
+    btns.forEach((btn, i) => {
+      const active = i === current;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.dataset.active = String(active);
+      const dot = btn.querySelector<HTMLElement>("[data-proceso-dot]");
+      const num = btn.querySelector<HTMLElement>("[data-proceso-num]");
+      btn.className = active
+        ? "w-full text-left px-5 py-4 rounded-xl transition-all flex items-center justify-between gap-4 cursor-pointer bg-blanco text-tinta shadow-xs border border-borde"
+        : "w-full text-left px-5 py-4 rounded-xl transition-all flex items-center justify-between gap-4 cursor-pointer text-grafito hover:text-tinta hover:bg-blanco/60 border border-transparent";
+      if (dot) {
+        dot.className = `h-2 w-2 rounded-full transition-colors ${active ? "bg-azul" : "bg-borde"}`;
+      }
+      if (num) {
+        num.className = `font-mono text-xs font-bold ${active ? "text-tinta" : "text-grafito/60"}`;
+      }
+    });
+
+    if (counter) {
+      counter.textContent = `Etapa ${current + 1} de ${btns.length}`;
+    }
+
+    panels.forEach((panel, i) => {
+      const active = i === current;
+      panel.hidden = !active;
+      if (active && animate && !reduced) {
+        gsap.fromTo(
+          panel,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+        );
+      }
+    });
+  };
+
+  btns.forEach((btn, i) => {
+    const onClick = () => select(i, true);
+    btn.addEventListener("click", onClick);
+    cleanups.push(() => btn.removeEventListener("click", onClick));
+  });
+
+  if (prevBtn) {
+    const onPrev = () => select(current - 1, true);
+    prevBtn.addEventListener("click", onPrev);
+    cleanups.push(() => prevBtn.removeEventListener("click", onPrev));
+  }
+
+  if (nextBtn) {
+    const onNext = () => select(current + 1, true);
+    nextBtn.addEventListener("click", onNext);
+    cleanups.push(() => nextBtn.removeEventListener("click", onNext));
+  }
+}
+
+function initProyectoCaMarket(reduced: boolean) {
+  const page = document.getElementById("proyectos-page");
+  const projectTabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-proyecto-tab]"));
+  const projectPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-proyecto-panel]"));
+
+  if (projectTabs.length && projectPanels.length) {
+    const setProyecto = (id: string) => {
+      projectTabs.forEach((btn) => {
+        const active = btn.dataset.proyectoTab === id;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = active
+          ? "px-4 py-2 rounded-full bg-blanco text-tinta text-xs font-bold transition-colors cursor-pointer"
+          : "px-4 py-2 rounded-full border border-blanco/20 text-xs font-semibold text-blanco/75 hover:border-blanco hover:text-blanco transition-colors cursor-pointer";
+      });
+
+      projectPanels.forEach((panel) => {
+        const active = panel.dataset.proyectoPanel === id;
+        panel.hidden = !active;
+        if (active && !reduced) {
+          gsap.fromTo(panel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" });
+        }
+      });
+    };
+
+    projectTabs.forEach((btn) => {
+      const onClick = () => setProyecto(btn.dataset.proyectoTab ?? "camarket");
+      btn.addEventListener("click", onClick);
+      cleanups.push(() => btn.removeEventListener("click", onClick));
+    });
+  }
+
+  const root = page?.querySelector<HTMLElement>("#camarket-showcase") ?? document.getElementById("camarket-showcase");
+  if (!root) return;
+
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-camarket-tab]"));
+  const iframeWrap = root.querySelector<HTMLElement>("[data-camarket-iframe-wrap]");
+  const frameBox = root.querySelector<HTMLElement>("[data-camarket-frame]");
+  const notch = root.querySelector<HTMLElement>("[data-camarket-notch]");
+  const modulosWrap = root.querySelector<HTMLElement>("[data-camarket-modulos]");
+  const sizeBadge = root.querySelector<HTMLElement>("[data-camarket-size]");
+
+  const modBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-camarket-mod-btn]"));
+  const modPanels = Array.from(root.querySelectorAll<HTMLElement>("[data-camarket-mod-panel]"));
+  const flowSteps = Array.from(root.querySelectorAll<HTMLElement>("[data-camarket-flow]"));
+
+  const setTab = (modo: string) => {
+    tabs.forEach((t) => {
+      const active = t.dataset.camarketTab === modo;
+      t.setAttribute("aria-pressed", String(active));
+      t.className = active
+        ? "inline-flex items-center gap-2 px-4 h-9 rounded-full text-xs font-bold transition-colors cursor-pointer bg-tinta text-blanco"
+        : "inline-flex items-center gap-2 px-4 h-9 rounded-full text-xs font-bold transition-colors cursor-pointer text-grafito hover:text-tinta";
+    });
+
+    if (sizeBadge) {
+      sizeBadge.textContent = modo === "mobile" ? "390px" : modo === "desktop" ? "100%" : "Módulos";
+    }
+
+    if (modo === "modulos") {
+      if (iframeWrap) iframeWrap.hidden = true;
+      if (modulosWrap) {
+        modulosWrap.hidden = false;
+        if (!reduced) {
+          gsap.fromTo(modulosWrap, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" });
+        }
+      }
+    } else {
+      if (modulosWrap) modulosWrap.hidden = true;
+      if (iframeWrap) iframeWrap.hidden = false;
+      if (notch) notch.hidden = modo !== "mobile";
+      if (frameBox) {
+        frameBox.className =
+          modo === "mobile"
+            ? "bg-blanco overflow-hidden transition-all duration-500 w-[340px] max-w-full rounded-[2rem] border-[5px] border-[#1F2633] shadow-2xl h-[460px] flex flex-col"
+            : "bg-blanco overflow-hidden transition-all duration-500 w-full rounded-lg h-[460px] flex flex-col";
+      }
+    }
+  };
+
+  const setModulo = (idx: number) => {
+    modBtns.forEach((btn, i) => {
+      const active = i === idx;
+      btn.setAttribute("aria-pressed", String(active));
+      const dot = btn.querySelector<HTMLElement>("[data-camarket-mod-dot]");
+      btn.className = active
+        ? "w-full text-left px-5 py-4 rounded-xl transition-all flex items-center justify-between gap-4 cursor-pointer bg-blanco/12 text-blanco border border-blanco/25 translate-x-1"
+        : "w-full text-left px-5 py-4 rounded-xl transition-all flex items-center justify-between gap-4 cursor-pointer text-blanco/55 hover:text-blanco hover:bg-blanco/5 border border-transparent";
+      if (dot) {
+        dot.className = `w-2 h-2 rounded-full ${active ? "bg-blanco" : "bg-blanco/20"}`;
+      }
+    });
+
+    modPanels.forEach((panel, i) => {
+      const active = i === idx;
+      panel.hidden = !active;
+      if (active && !reduced) {
+        gsap.fromTo(panel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" });
+      }
+    });
+
+    flowSteps.forEach((step, i) => {
+      step.className = i === idx ? "text-blanco underline underline-offset-4" : "text-blanco/50";
+    });
+  };
+
+  tabs.forEach((tab) => {
+    const onClick = () => setTab(tab.dataset.camarketTab ?? "desktop");
+    tab.addEventListener("click", onClick);
+    cleanups.push(() => tab.removeEventListener("click", onClick));
+  });
+
+  modBtns.forEach((btn, i) => {
+    const onClick = () => setModulo(i);
+    btn.addEventListener("click", onClick);
+    cleanups.push(() => btn.removeEventListener("click", onClick));
+  });
+}
+
+function initNosotrosValores(reduced: boolean) {
+  const root = document.getElementById("valores-interactivo");
+  if (root) {
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-valor-btn]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-valor-panel]"));
+
+    const setValor = (idx: number) => {
+      btns.forEach((btn, i) => {
+        const active = i === idx;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = active
+          ? "py-3.5 text-center font-display font-extrabold text-xl sm:text-2xl text-tinta border-b-2 border-tinta transition-colors cursor-pointer"
+          : "py-3.5 text-center font-display font-extrabold text-xl sm:text-2xl text-tinta/30 hover:text-tinta/70 border-b-2 border-transparent transition-colors cursor-pointer";
+      });
+
+      panels.forEach((panel, i) => {
+        const active = i === idx;
+        panel.hidden = !active;
+        if (active && !reduced) {
+          gsap.fromTo(panel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" });
+        }
+      });
+    };
+
+    btns.forEach((btn, i) => {
+      const onClick = () => setValor(i);
+      btn.addEventListener("click", onClick);
+      cleanups.push(() => btn.removeEventListener("click", onClick));
+    });
+  }
+
+  const eqRoot = document.getElementById("equipo-interactivo");
+  if (eqRoot) {
+    const eqBtns = Array.from(eqRoot.querySelectorAll<HTMLButtonElement>("[data-equipo-btn]"));
+    const eqPanels = Array.from(eqRoot.querySelectorAll<HTMLElement>("[data-equipo-panel]"));
+
+    const setMiembro = (idx: number) => {
+      eqBtns.forEach((btn, i) => {
+        const active = i === idx;
+        btn.setAttribute("aria-pressed", String(active));
+        const num = btn.querySelector<HTMLElement>("[data-equipo-num]");
+        const dot = btn.querySelector<HTMLElement>("[data-equipo-dot]");
+        btn.className = active
+          ? "w-full text-left py-4 pl-2 transition-all flex items-center justify-between gap-4 cursor-pointer text-tinta"
+          : "w-full text-left py-4 transition-all flex items-center justify-between gap-4 cursor-pointer text-grafito/70 hover:text-tinta";
+        if (num) num.className = `font-mono text-xs font-bold ${active ? "text-tinta" : "text-grafito/55"}`;
+        if (dot) dot.className = `w-2 h-2 rounded-full ${active ? "bg-azul" : "bg-borde"}`;
+      });
+
+      eqPanels.forEach((panel, i) => {
+        const active = i === idx;
+        panel.hidden = !active;
+        if (active && !reduced) {
+          gsap.fromTo(panel, { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" });
+        }
+      });
+    };
+
+    eqBtns.forEach((btn, i) => {
+      const onClick = () => setMiembro(i);
+      btn.addEventListener("click", onClick);
+      cleanups.push(() => btn.removeEventListener("click", onClick));
     });
   }
 }
 
 export function initAxiordMotion() {
   teardown();
-  initClock();
-  const cleanupHeader = initHeaderAndMenu();
+  initHeaderScroll();
+  initHeroCarousel();
+  initMenu();
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  initPreloader(reducedMotion);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  initMagneticButtons(reduced);
+  initProcesoInteractivo(reduced);
+  initProyectoCaMarket(reduced);
+  initNosotrosValores(reduced);
+  runPreloader(reduced);
+  if (reduced) return;
 
-  if (!reducedMotion) {
-    activeLenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+  lenis = new Lenis({
+    duration: 1.05,
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+  });
 
-    activeLenis.on("scroll", ScrollTrigger.update);
-    rafCallback = (time: number) => {
-      activeLenis?.raf(time * 1000);
-    };
-    gsap.ticker.add(rafCallback);
-    gsap.ticker.lagSmoothing(0);
-  }
+  lenis.on("scroll", ScrollTrigger.update);
+  const onTick = (time: number) => {
+    lenis?.raf(time * 1000);
+  };
+  gsap.ticker.add(onTick);
+  gsap.ticker.lagSmoothing(0);
+  cleanups.push(() => gsap.ticker.remove(onTick));
 
-  initContextualCTA();
-
-  mm = gsap.matchMedia();
-
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    // 1. Word-by-word scroll-scrubbed manifesto reveal (Sonder Our Ethos style)
-    const manifesto = document.querySelector<HTMLElement>("[data-manifesto-reveal]");
-    if (manifesto) {
-      const words = manifesto.querySelectorAll<HTMLElement>("[data-word]");
-      if (words.length > 0) {
-        gsap.fromTo(
-          words,
-          { opacity: 0.22 },
-          {
-            opacity: 1,
-            stagger: 0.08,
-            ease: "none",
-            scrollTrigger: {
-              trigger: manifesto,
-              start: "top 80%",
-              end: "bottom 42%",
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-    }
-
-    // 2. Inset container subtle border-radius/scale breathing on entry
-    gsap.utils.toArray<HTMLElement>("[data-inset-stage]").forEach((stage) => {
-      gsap.fromTo(
-        stage,
-        { scale: 0.96, borderRadius: "2.5rem" },
-        {
-          scale: 1,
-          borderRadius: "1.75rem",
-          ease: "none",
-          scrollTrigger: {
-            trigger: stage,
-            start: "top 95%",
-            end: "top 35%",
-            scrub: 0.5,
-          },
-        }
-      );
-    });
-
-    // 3. Editorial scroll reveals
+  ctx = gsap.context(() => {
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       gsap.fromTo(
         el,
-        { opacity: 0, y: 28 },
+        { opacity: 0, y: 44 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
+          duration: 0.9,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          scrollTrigger: { trigger: el, start: "top 86%", once: true },
         }
       );
     });
 
-    // 4. Stacking cards scale & dim on scroll (Sonder Artists style)
-    const stackCards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
-    stackCards.forEach((card, index) => {
-      const next = stackCards[index + 1];
-      if (!next) return;
-      gsap.to(card, {
-        scale: 0.93,
-        opacity: 0.55,
-        ease: "none",
-        scrollTrigger: {
-          trigger: next,
-          start: "top 85%",
-          end: "top 18%",
-          scrub: true,
-        },
-      });
+    gsap.utils.toArray<HTMLElement>("[data-reveal-img]").forEach((wrap) => {
+      const img = wrap.querySelector("img");
+      gsap.fromTo(
+        wrap,
+        { clipPath: "inset(10% 0% 0% 0%)", opacity: 0.4 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          opacity: 1,
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: wrap, start: "top 85%", once: true },
+        }
+      );
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.12 },
+          {
+            scale: 1.03,
+            duration: 1.25,
+            ease: "power3.out",
+            scrollTrigger: { trigger: wrap, start: "top 85%", once: true },
+          }
+        );
+        gsap.to(img, {
+          yPercent: 5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+    });
+
+    gsap.utils.toArray<HTMLElement>("[data-reveal-line]").forEach((line) => {
+      gsap.fromTo(
+        line,
+        { scaleX: 0, transformOrigin: "left center" },
+        {
+          scaleX: 1,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: { trigger: line, start: "top 90%", once: true },
+        }
+      );
     });
   });
 
-  // 5. Responsive parallax layers
-  mm.add(
-    {
-      desktop: "(min-width: 900px)",
-      mobile: "(max-width: 899px)",
-      animar: "(prefers-reduced-motion: no-preference)",
-    },
-    (context) => {
-      const { desktop, animar } = context.conditions || {};
-      if (!animar) return;
-      const factor = desktop ? 1 : 0.35;
-
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const amount = Number(el.dataset.parallax || 32) * factor;
-        const trigger = el.closest("[data-escena]") || el;
-        gsap.fromTo(
-          el,
-          { y: -amount },
-          {
-            y: amount,
-            ease: "none",
-            scrollTrigger: {
-              trigger,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      });
-    }
-  );
-
-  document.addEventListener(
-    "astro:before-swap",
-    () => {
-      cleanupHeader?.();
-      teardown();
-    },
-    { once: true }
-  );
+  document.addEventListener("astro:before-swap", teardown, { once: true });
 }

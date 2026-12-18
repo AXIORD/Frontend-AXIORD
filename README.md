@@ -1,15 +1,15 @@
 # Frontend-AXIORD
 
-Sitio web corporativo de **AXIORD** — estudio de análisis de sistemas y desarrollo de aplicativos web a medida en Cañete, Perú (6 integrantes).
+Base limpia para el nuevo sitio web de **AXIORD**.
 
 ## Stack
 
-- **Astro 5** (SSG + View Transitions + Sitemap)
-- **React 19** (islas interactivas)
+- **Astro 5** (SSG + Sitemap)
+- **React 19** (islas interactivas + React Bits)
 - **Tailwind CSS v4**
-- **GSAP + ScrollTrigger** & **Lenis** (smooth scroll)
-- **React Bits** (`SplitText`, `ScrollVelocity`, `Magnet`, `SpotlightCard`)
-- **Fontsource** (`STIX Two Text`, `Plus Jakarta Sans`, `JetBrains Mono`)
+- **GSAP + `@gsap/react`** & **Lenis** (animaciones y smooth scroll)
+- **Lucide React** (iconografía)
+- **Bun** (runtime y gestor de paquetes)
 
 ## Comandos
 
@@ -21,6 +21,9 @@ bun run build    # Build estático en dist/
 bun run preview  # Previsualizar build de producción
 ```
 
-## Edición de contenido
+## Logos
 
-Todo el contenido editable (servicios, pilares, etapas, preguntas frecuentes, datos de contacto y los **6 integrantes**) está centralizado en [`src/content/sitio.ts`](src/content/sitio.ts).
+Los logos de marca en PNG transparente están en `public/brand/`:
+- `public/brand/logo-azul.png`
+- `public/brand/logo-verde.png`
+- `public/brand/logo-naranja.png`
