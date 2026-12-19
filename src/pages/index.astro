@@ -9,6 +9,7 @@ import { etapasProceso, marca, servicios } from "@/data/axiord";
   descripcion={marca.descripcion}
   activa="inicio"
   headerTransparent={true}
+  preloadImage="/media/hero-1.webp"
 >
   <!-- 1. HERO FULL-SCREEN CON CARRUSEL EDITORIAL Y HEADER TRANSPARENTE -->
   <section
@@ -22,6 +23,7 @@ import { etapasProceso, marca, servicios } from "@/data/axiord";
         src="/media/hero-1.webp"
         alt="Ingenieros de AXIORD analizando arquitectura de sistemas web"
         fetchpriority="high"
+        decoding="sync"
         class="absolute inset-0 w-full h-full object-cover object-[70%_center] lg:object-center transition-[opacity,transform] duration-[900ms,5500ms] ease-out opacity-100"
       />
       <img
@@ -29,6 +31,8 @@ import { etapasProceso, marca, servicios } from "@/data/axiord";
         src="/media/hero-2.webp"
         alt="Plataforma web y tablero operativo desarrollado por AXIORD"
         loading="eager"
+        fetchpriority="low"
+        decoding="async"
         aria-hidden="true"
         class="absolute inset-0 w-full h-full object-cover object-[70%_center] lg:object-center transition-[opacity,transform] duration-[900ms,5500ms] ease-out opacity-0"
       />
@@ -37,6 +41,8 @@ import { etapasProceso, marca, servicios } from "@/data/axiord";
         src="/media/hero-3.webp"
         alt="Equipo de ingeniería de software trabajando en el estudio AXIORD"
         loading="eager"
+        fetchpriority="low"
+        decoding="async"
         aria-hidden="true"
         class="absolute inset-0 w-full h-full object-cover object-[70%_center] lg:object-center transition-[opacity,transform] duration-[900ms,5500ms] ease-out opacity-0"
       />
