@@ -3,21 +3,21 @@ import Layout from "@/layouts/Layout.astro";
 import { servicios } from "@/data/axiord";
 
 const visualesServicio: Record<string, { src: string; alt: string }> = {
+  web: {
+    src: "/media/producto-sistema.webp",
+    alt: "Aplicativos web desarrollados por AXIORD",
+  },
+  movil: {
+    src: "/media/hero-2.webp",
+    alt: "Aplicativos móviles y experiencia multiplataforma AXIORD",
+  },
   analisis: {
     src: "/media/servicio-analisis.webp",
-    alt: "Análisis de procesos y arquitectura de datos en AXIORD",
-  },
-  aplicativos: {
-    src: "/media/producto-sistema.webp",
-    alt: "Aplicativo web empresarial desarrollado por AXIORD",
-  },
-  portales: {
-    src: "/media/hero-2.webp",
-    alt: "Paneles de gestión y reportes en tiempo real",
+    alt: "Análisis de procesos y diseño UI/UX en AXIORD",
   },
   integraciones: {
     src: "/media/servicio-integraciones.webp",
-    alt: "Integraciones de APIs y automatización de flujos",
+    alt: "Integraciones de APIs, pagos y soporte en producción",
   },
 };
 ---
@@ -29,7 +29,7 @@ const visualesServicio: Record<string, { src: string; alt: string }> = {
   headerTransparent={true}
 >
   <!-- 1. BANNER FOTOGRÁFICO PROPIO DE SERVICIOS -->
-  <section class="relative min-h-[48vh] w-full flex items-end bg-tinta text-blanco overflow-hidden pt-28 pb-12 sm:pb-16 px-6 sm:px-10">
+  <section class="relative min-h-[23rem] sm:h-[25rem] w-full flex items-end bg-tinta text-blanco overflow-hidden pt-24 sm:pt-20 pb-10 sm:pb-12 px-6 sm:px-10">
     <img
       src="/media/servicio-analisis.webp"
       alt="Análisis de sistemas y arquitectura en AXIORD"
@@ -47,7 +47,7 @@ const visualesServicio: Record<string, { src: string; alt: string }> = {
         <p class="text-xs font-bold uppercase tracking-[0.24em] text-blanco/65">
           Servicios · Ingeniería de Software
         </p>
-        <h1 class="font-display font-extrabold text-[clamp(2.5rem,5.5vw,4.6rem)] leading-[0.98] tracking-[-0.03em] text-blanco">
+        <h1 class="font-display font-extrabold text-[2.2rem] sm:text-5xl lg:text-[3.5rem] leading-[0.98] tracking-[-0.03em] text-blanco">
           Sistemas diseñados para operar sin fricción.
         </h1>
       </div>
@@ -70,7 +70,7 @@ const visualesServicio: Record<string, { src: string; alt: string }> = {
   {servicios.map((s, idx) => {
     const oscuro = idx % 2 === 1;
     const imagenDerecha = idx % 2 === 0;
-    const visual = visualesServicio[s.id] ?? visualesServicio.aplicativos;
+    const visual = visualesServicio[s.id] ?? visualesServicio.web;
 
     return (
       <section

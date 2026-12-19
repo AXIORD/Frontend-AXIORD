@@ -1,7 +1,7 @@
 <div
   id="axiord-preloader"
   aria-hidden="true"
-  class="fixed inset-0 z-[100] bg-tinta/72 backdrop-blur-2xl text-blanco flex items-center justify-center px-6 select-none"
+  class="fixed inset-0 z-[100] bg-tinta/72 backdrop-blur-2xl text-blanco flex items-center justify-center px-6 select-none touch-none overscroll-none"
 >
   <div class="flex flex-col items-center gap-5">
     <svg
@@ -33,14 +33,30 @@
 
 <script is:inline>
   (function () {
+    var el = document.getElementById("axiord-preloader");
+    if (!el) return;
     try {
       if (
         sessionStorage.getItem("axiord_entered") === "1" ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
-        var el = document.getElementById("axiord-preloader");
-        if (el) el.style.display = "none";
+        el.style.display = "none";
+        return;
       }
     } catch (_) {}
+
+    document.documentElement.style.overflow = "hidden";
+    if (document.body) document.body.style.overflow = "hidden";
+
+    window.setTimeout(function () {
+      if (el.style.display !== "none") {
+        el.style.display = "none";
+        document.documentElement.style.overflow = "";
+        if (document.body) document.body.style.overflow = "";
+        try {
+          sessionStorage.setItem("axiord_entered", "1");
+        } catch (_) {}
+      }
+    }, 2600);
   })();
 </script>

@@ -6,7 +6,7 @@ export interface NavItem {
 
 export interface Servicio {
   numero: string;
-  id: "analisis" | "aplicativos" | "paneles" | "integraciones";
+  id: "web" | "movil" | "analisis" | "integraciones";
   titulo: string;
   resumen: string;
   descripcion: string;
@@ -43,7 +43,7 @@ export const marca = {
   descripcion:
     "AXIORD es un equipo de seis personas en Cañete, Perú. Analizamos cómo opera una empresa y construimos aplicativos web a medida para ese flujo de trabajo.",
   ubicacion: "Cañete, Perú",
-  correo: "hola@axiord.pe",
+  correo: "axiord.contacto@gmail.com",
   horario: { inicio: 9, fin: 18, dias: "Lun–Vie" },
   axi: {
     origen: "Axioma",
@@ -120,43 +120,43 @@ export const integrantes: Integrante[] = [
 export const servicios: Servicio[] = [
   {
     numero: "01",
-    id: "analisis",
-    titulo: "Análisis de sistemas",
-    resumen: "Entender el proceso antes de programarlo.",
+    id: "web",
+    titulo: "Aplicativos Web",
+    resumen: "Plataformas, tiendas online y sistemas de gestión desde el navegador.",
     descripcion:
-      "Levantamos cómo funciona tu operación: quién hace qué, con qué información y bajo qué reglas. Lo dejamos documentado para decidir qué construir y en qué orden.",
-    entregables: ["Mapa de procesos", "Requisitos y reglas de negocio", "Modelo de datos"],
-    idealPara: "Procesos que hoy viven en hojas de cálculo, chats y correos.",
+      "Desarrollamos sistemas web a medida para ventas, inventarios, pedidos o administración interna. Funcionan rápido en computadora o celular con usuarios, roles y reportes.",
+    entregables: ["Plataforma web responsive", "Roles y permisos", "Panel de control"],
+    idealPara: "Negocios que necesitan ordenar su operación o vender en línea con un sistema propio.",
   },
   {
     numero: "02",
-    id: "aplicativos",
-    titulo: "Aplicativos web a medida",
-    resumen: "Sistemas para registrar, aprobar y dar seguimiento.",
+    id: "movil",
+    titulo: "Aplicativos Móviles",
+    resumen: "Apps Android e iOS para clientes, pedidos o equipos en campo.",
     descripcion:
-      "Desarrollamos aplicaciones multiusuario para solicitudes, inventarios, pedidos o atención a clientes. Se usan desde el navegador, en computadora o celular.",
-    entregables: ["Aplicación web responsive", "Usuarios, roles y permisos", "Despliegue y capacitación"],
-    idealPara: "Equipos que superaron las hojas de cálculo o un software que no se adapta.",
+      "Construimos aplicaciones móviles intuitivas conectadas en tiempo real con tu sistema web: ideales para clientes que compran, repartidores o personal que registra datos fuera de oficina.",
+    entregables: ["App Android / iOS", "Notificaciones en tiempo real", "Publicación en tiendas"],
+    idealPara: "Empresas que quieren llegar directo al celular de sus clientes o agilizar trabajo en campo.",
   },
   {
     numero: "03",
-    id: "paneles",
-    titulo: "Portales y paneles",
-    resumen: "Indicadores y reportes según quién los mira.",
+    id: "analisis",
+    titulo: "Análisis y Diseño UI/UX",
+    resumen: "Entender el proceso y prototipar las pantallas antes de programar.",
     descripcion:
-      "Paneles con cifras actualizadas y acceso distinto por rol: gerencia ve el resumen, cada área ve lo suyo. Los reportes se exportan y los cambios quedan registrados.",
-    entregables: ["Panel por rol", "Reportes exportables", "Historial de cambios"],
-    idealPara: "Áreas que deciden con datos que hoy se arman a mano cada semana.",
+      "Levantamos cómo funciona tu negocio, definimos la arquitectura de datos y diseñamos un prototipo navegable para que veas y apruebes cómo se verá el sistema antes de construirlo.",
+    entregables: ["Mapa de procesos", "Prototipo UI/UX", "Modelo de datos"],
+    idealPara: "Proyectos que parten de cero o procesos que hoy viven en hojas de cálculo y chats.",
   },
   {
     numero: "04",
     id: "integraciones",
-    titulo: "Integraciones y modernización",
-    resumen: "Conectar lo que ya usas y renovar lo que quedó atrás.",
+    titulo: "Integraciones y Soporte",
+    resumen: "Conectar pagos, APIs y mantener el sistema estable en producción.",
     descripcion:
-      "Conectamos tus herramientas para que un dato se registre una sola vez, y migramos aplicaciones antiguas a tecnología web actual, sin perder la información existente.",
-    entregables: ["APIs y conexiones", "Migración de datos", "Documentación técnica"],
-    idealPara: "Empresas con varios sistemas que no se hablan entre sí.",
+      "Integramos pasarelas de pago, mensajería o herramientas externas para evitar trabajo duplicado, además de encargarnos del despliegue en la nube y el soporte continuo.",
+    entregables: ["Pasarelas y APIs", "Despliegue en la nube", "Mantenimiento continuo"],
+    idealPara: "Equipos que necesitan conectar sus herramientas y operar sin caídas.",
   },
 ];
 

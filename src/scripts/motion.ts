@@ -32,26 +32,69 @@ function initHeaderScroll() {
 }
 
 function initMenu() {
+  const header = document.getElementById("axiord-header");
   const toggle = document.getElementById("menu-drawer-toggle");
   const drawer = document.getElementById("axiord-menu-drawer");
   if (!toggle || !drawer) return;
 
+  const links = Array.from(drawer.querySelectorAll<HTMLElement>("[data-drawer-link]"));
+  const meta = drawer.querySelector<HTMLElement>("[data-drawer-meta]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let isOpen = false;
+
   const setOpen = (open: boolean) => {
-    drawer.hidden = !open;
+    if (isOpen === open) return;
+    isOpen = open;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    if (header) header.dataset.menuOpen = String(open);
     document.documentElement.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
+
+    gsap.killTweensOf([drawer, ...links, meta].filter(Boolean));
+
+    if (open) {
+      drawer.hidden = false;
+      if (reduced) {
+        gsap.set(drawer, { clipPath: "inset(0 0 0% 0)", opacity: 1 });
+        return;
+      }
+      gsap.fromTo(
+        drawer,
+        { clipPath: "inset(0 0 100% 0)", opacity: 0.92 },
+        { clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.45, ease: "power3.inOut" }
+      );
+      gsap.fromTo(
+        [...links, meta].filter(Boolean),
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.045, delay: 0.14, ease: "power3.out" }
+      );
+    } else {
+      if (reduced) {
+        drawer.hidden = true;
+        return;
+      }
+      gsap.to(drawer, {
+        clipPath: "inset(0 0 100% 0)",
+        opacity: 0.95,
+        duration: 0.34,
+        ease: "power3.inOut",
+        onComplete: () => {
+          if (!isOpen) drawer.hidden = true;
+        },
+      });
+    }
   };
 
-  const onToggle = () => setOpen(drawer.hidden);
+  const onToggle = () => setOpen(!isOpen);
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && !drawer.hidden) {
+    if (e.key === "Escape" && isOpen) {
       setOpen(false);
       toggle.focus();
     }
   };
   const onResize = () => {
-    if (window.innerWidth >= 768 && !drawer.hidden) setOpen(false);
+    if (window.innerWidth >= 768 && isOpen) setOpen(false);
   };
 
   toggle.addEventListener("click", onToggle);
@@ -64,6 +107,8 @@ function initMenu() {
   });
 
   cleanups.push(() => {
+    if (header) delete header.dataset.menuOpen;
+    document.body.style.overflow = "";
     toggle.removeEventListener("click", onToggle);
     window.removeEventListener("keydown", onKey);
     window.removeEventListener("resize", onResize);
@@ -172,6 +217,7 @@ function runPreloader(reduced: boolean) {
     }
     overlay.style.display = "none";
     document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
   };
 
   gsap.set(iso, { opacity: 0, scale: 0.82, rotate: -6, transformOrigin: "50% 50%" });
@@ -382,7 +428,111 @@ function initProyectoCaMarket(reduced: boolean) {
   const modPanels = Array.from(root.querySelectorAll<HTMLElement>("[data-camarket-mod-panel]"));
   const flowSteps = Array.from(root.querySelectorAll<HTMLElement>("[data-camarket-flow]"));
 
+  const expandBtn = root.querySelector<HTMLButtonElement>("[data-camarket-expand]");
+  const closeBtn = root.querySelector<HTMLButtonElement>("[data-camarket-close]");
+  const backdrop = root.querySelector<HTMLElement>("[data-camarket-backdrop]");
+  const shell = root.querySelector<HTMLElement>("[data-camarket-shell]");
+  let expanded = false;
+  let currentModo = "desktop";
+
+  const applyFrameClasses = () => {
+    if (!frameBox) return;
+    if (currentModo === "mobile") {
+      frameBox.className = expanded
+        ? "bg-blanco overflow-hidden w-[390px] max-w-full rounded-[2.2rem] border-[6px] border-[#1F2633] shadow-2xl h-full max-h-[82vh] flex flex-col"
+        : "bg-blanco overflow-hidden w-[340px] max-w-full rounded-[2rem] border-[5px] border-[#1F2633] shadow-2xl h-[460px] flex flex-col";
+    } else {
+      frameBox.className = expanded
+        ? "bg-blanco overflow-hidden w-full rounded-lg h-full flex flex-col"
+        : "bg-blanco overflow-hidden w-full rounded-lg h-[380px] sm:h-[460px] flex flex-col";
+    }
+  };
+
+  const setExpanded = (next: boolean) => {
+    if (expanded === next) return;
+    expanded = next;
+    if (expandBtn) {
+      expandBtn.setAttribute("aria-expanded", String(expanded));
+      expandBtn.textContent = expanded ? "Reducir ↙" : "Ampliar ↗";
+    }
+
+    gsap.killTweensOf([shell, backdrop].filter(Boolean));
+
+    const applyState = (isExp: boolean) => {
+      if (closeBtn) closeBtn.hidden = !isExp;
+      if (shell) {
+        shell.className = isExp
+          ? "fixed inset-3 sm:inset-6 z-[90] rounded-2xl bg-tinta border border-blanco/15 overflow-hidden shadow-2xl flex flex-col"
+          : "rounded-2xl bg-tinta border border-tinta overflow-hidden shadow-lg";
+      }
+      if (iframeWrap) {
+        iframeWrap.className = isExp
+          ? "bg-[#090C11] flex-1 flex flex-col items-center justify-center p-2 sm:p-4 min-h-0"
+          : "bg-[#090C11] flex flex-col items-center justify-center p-2 sm:p-4 min-h-[380px] sm:min-h-[460px]";
+      }
+      if (modulosWrap) {
+        modulosWrap.className = isExp
+          ? "p-5 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch bg-tinta text-blanco flex-1 overflow-y-auto"
+          : "p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch bg-tinta text-blanco min-h-[460px]";
+      }
+      document.documentElement.style.overflow = isExp ? "hidden" : "";
+      document.body.style.overflow = isExp ? "hidden" : "";
+      applyFrameClasses();
+    };
+
+    if (reduced) {
+      if (backdrop) backdrop.hidden = !expanded;
+      applyState(expanded);
+      return;
+    }
+
+    if (expanded) {
+      if (backdrop) {
+        backdrop.hidden = false;
+        gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" });
+      }
+      applyState(true);
+      if (shell) {
+        gsap.fromTo(
+          shell,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", clearProps: "transform,opacity" }
+        );
+      }
+    } else {
+      if (backdrop) {
+        gsap.to(backdrop, {
+          opacity: 0,
+          duration: 0.25,
+          ease: "power2.in",
+          onComplete: () => {
+            if (!expanded) backdrop.hidden = true;
+          },
+        });
+      }
+      if (shell) {
+        gsap.to(shell, {
+          opacity: 0,
+          y: 14,
+          duration: 0.22,
+          ease: "power2.in",
+          onComplete: () => {
+            applyState(false);
+            gsap.fromTo(
+              shell,
+              { opacity: 0 },
+              { opacity: 1, duration: 0.28, ease: "power2.out", clearProps: "opacity" }
+            );
+          },
+        });
+      } else {
+        applyState(false);
+      }
+    }
+  };
+
   const setTab = (modo: string) => {
+    currentModo = modo;
     tabs.forEach((t) => {
       const active = t.dataset.camarketTab === modo;
       t.setAttribute("aria-pressed", String(active));
@@ -407,12 +557,7 @@ function initProyectoCaMarket(reduced: boolean) {
       if (modulosWrap) modulosWrap.hidden = true;
       if (iframeWrap) iframeWrap.hidden = false;
       if (notch) notch.hidden = modo !== "mobile";
-      if (frameBox) {
-        frameBox.className =
-          modo === "mobile"
-            ? "bg-blanco overflow-hidden transition-all duration-500 w-[340px] max-w-full rounded-[2rem] border-[5px] border-[#1F2633] shadow-2xl h-[460px] flex flex-col"
-            : "bg-blanco overflow-hidden transition-all duration-500 w-full rounded-lg h-[460px] flex flex-col";
-      }
+      applyFrameClasses();
     }
   };
 
@@ -452,6 +597,30 @@ function initProyectoCaMarket(reduced: boolean) {
     const onClick = () => setModulo(i);
     btn.addEventListener("click", onClick);
     cleanups.push(() => btn.removeEventListener("click", onClick));
+  });
+
+  if (expandBtn) {
+    const onExpand = () => setExpanded(!expanded);
+    expandBtn.addEventListener("click", onExpand);
+    cleanups.push(() => expandBtn.removeEventListener("click", onExpand));
+  }
+  if (closeBtn) {
+    const onClose = () => setExpanded(false);
+    closeBtn.addEventListener("click", onClose);
+    cleanups.push(() => closeBtn.removeEventListener("click", onClose));
+  }
+  if (backdrop) {
+    const onBackdrop = () => setExpanded(false);
+    backdrop.addEventListener("click", onBackdrop);
+    cleanups.push(() => backdrop.removeEventListener("click", onBackdrop));
+  }
+  const onEsc = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && expanded) setExpanded(false);
+  };
+  window.addEventListener("keydown", onEsc);
+  cleanups.push(() => {
+    window.removeEventListener("keydown", onEsc);
+    document.body.style.overflow = "";
   });
 }
 
