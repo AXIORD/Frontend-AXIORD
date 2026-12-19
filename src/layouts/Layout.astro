@@ -23,9 +23,23 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteBase = Astro.site ?? "https://axiord.pe";
+const siteBase = Astro.site ?? "https://axiord.vercel.app";
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const ogImageURL = new URL("/brand/logo-azul.png", siteBase);
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: marca.nombre,
+  url: siteBase.toString(),
+  logo: ogImageURL.toString(),
+  email: marca.correo,
+  description: marca.descripcion,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cañete",
+    addressCountry: "PE",
+  },
+};
 ---
 
 <!doctype html>
@@ -51,6 +65,7 @@ const ogImageURL = new URL("/brand/logo-azul.png", siteBase);
     <meta name="twitter:image" content={ogImageURL} />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
 
     <!-- Cabinet Grotesk (700, 800) + Plus Jakarta Sans (500, 600, 700) + JetBrains Mono -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
