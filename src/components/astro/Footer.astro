@@ -1,0 +1,61 @@
+---
+import Isotipo from "./Isotipo.astro";
+import { marca, navegacion, servicios } from "@/data/axiord";
+---
+
+<footer class="bg-blanco text-tinta border-t border-borde">
+  <div class="max-w-[82rem] mx-auto px-6 sm:px-10 py-10 sm:py-16">
+    <div class="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-7 sm:gap-10 pb-8 sm:pb-14 border-b border-borde">
+      <div class="col-span-2 md:col-span-4 space-y-3 sm:space-y-4">
+        <a href="/" class="inline-flex items-center gap-3">
+          <Isotipo class="w-7 text-tinta" />
+          <span class="font-semibold text-base tracking-[0.28em] uppercase">AXIORD</span>
+        </a>
+        <p class="text-sm text-grafito leading-relaxed max-w-[36ch]">
+          Análisis de sistemas y aplicativos web a medida. {marca.ubicacion}.
+        </p>
+      </div>
+
+      <div class="col-span-1 md:col-span-2 space-y-2.5 sm:space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-grafito">Empresa</p>
+        <ul class="space-y-2 text-sm">
+          {navegacion.map((item) => (
+            <li>
+              <a href={item.href} class="text-tinta/80 hover:text-azul transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="col-span-1 md:col-span-3 space-y-2.5 sm:space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-grafito">Servicios</p>
+        <ul class="space-y-2 text-sm">
+          {servicios.map((s) => (
+            <li>
+              <a href={`/servicios/#${s.id}`} class="text-tinta/80 hover:text-azul transition-colors">
+                {s.titulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-3 space-y-2 sm:space-y-3 text-sm">
+        <p class="text-xs font-semibold uppercase tracking-widest text-grafito">Contacto</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 md:block md:space-y-2">
+          <a href={`mailto:${marca.correo}`} class="font-medium text-tinta hover:text-azul transition-colors whitespace-nowrap">
+            {marca.correo}
+          </a>
+          <p class="text-grafito">{marca.ubicacion}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-grafito">
+      <p>© {new Date().getFullYear()} AXIORD. Todos los derechos reservados.</p>
+      <a href="#contenido" class="hover:text-tinta transition-colors">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>

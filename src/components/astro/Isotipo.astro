@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+  /** Muestra el detalle azul del isotipo. */
+  acento?: boolean;
+}
+const { class: className = "w-8", acento = true } = Astro.props;
+---
+
+<svg viewBox="0 0 951 871" class={className} fill="none" aria-hidden="true" focusable="false">
+  <use href="#axiord-iso-base" width="951" height="871"></use>
+  {acento && <use href="#axiord-iso-accent" width="951" height="871"></use>}
+</svg>

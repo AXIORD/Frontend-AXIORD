@@ -1,0 +1,119 @@
+---
+import Isotipo from "./Isotipo.astro";
+import { marca, navegacion } from "@/data/axiord";
+
+interface Props {
+  activa?: string;
+  transparente?: boolean;
+}
+
+const { activa = "inicio", transparente = false } = Astro.props;
+const enlaces = navegacion.filter((n) => n.id !== "contacto" && n.id !== "inicio");
+---
+
+<header
+  id="axiord-header"
+  data-transparent={String(transparente)}
+  data-scrolled="false"
+  class="axiord-header fixed top-0 inset-x-0 z-50 h-20"
+>
+  <div class="w-full h-full px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-6">
+    <!-- Marca -->
+    <a href="/" aria-label="AXIORD, inicio" class="inline-flex items-center gap-3 shrink-0 group">
+      <Isotipo class="w-7 text-current transition-transform duration-300 group-hover:scale-105" />
+      <span class="font-display font-extrabold text-lg tracking-[0.2em] uppercase">
+        AXIORD
+      </span>
+    </a>
+
+    <!-- Navegación derecha limpia -->
+    <div class="hidden md:flex items-center gap-9">
+      <nav aria-label="Navegación principal" class="flex items-center gap-8">
+        {enlaces.map((item) => {
+          const active = activa === item.id;
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "group relative py-1 text-sm font-semibold tracking-[0.01em] transition-opacity",
+                active ? "opacity-100" : "opacity-75 hover:opacity-100",
+              ]}
+            >
+              <span>{item.label}</span>
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "absolute left-0 bottom-0 h-[1.5px] w-full bg-current origin-left transition-transform duration-300 ease-out",
+                  active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                ]}
+              ></span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <a
+        href="/contacto/"
+        class="header-cta inline-flex items-center justify-center px-6 h-10 rounded-full text-sm font-bold transition-colors"
+      >
+        Contacto
+      </a>
+    </div>
+
+    <!-- Toggle móvil -->
+    <button
+      id="menu-drawer-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="axiord-menu-drawer"
+      aria-label="Abrir menú"
+      class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[6px] cursor-pointer"
+    >
+      <span class="w-5 h-[2px] bg-current transition-transform duration-300" data-bar="top"></span>
+      <span class="w-5 h-[2px] bg-current transition-transform duration-300" data-bar="bottom"></span>
+    </button>
+  </div>
+</header>
+
+<div
+  id="axiord-menu-drawer"
+  hidden
+  class="fixed inset-0 z-40 bg-tinta/96 backdrop-blur-2xl text-blanco pt-28 px-6 pb-10 overflow-y-auto md:hidden"
+>
+  <nav aria-label="Menú móvil" class="flex flex-col divide-y divide-blanco/12">
+    {navegacion.map((item) => {
+      const active = activa === item.id;
+      return (
+        <a
+          href={item.href}
+          data-drawer-link
+          aria-current={active ? "page" : undefined}
+          class:list={[
+            "group py-5 flex items-center justify-between gap-4 font-display font-extrabold text-3xl transition-colors",
+            active ? "text-blanco" : "text-blanco/60 hover:text-blanco",
+          ]}
+        >
+          <span class="transition-transform duration-300 ease-out group-hover:translate-x-2.5">
+            {item.label}
+          </span>
+          <span
+            aria-hidden="true"
+            class:list={[
+              "text-xl transition-all duration-300 ease-out",
+              active
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0",
+            ]}
+          >
+            →
+          </span>
+        </a>
+      );
+    })}
+  </nav>
+  <div data-drawer-meta class="mt-10 pt-6 border-t border-blanco/12 space-y-1 text-sm text-blanco/60">
+    <p class="font-semibold text-blanco">{marca.correo}</p>
+    <p>{marca.ubicacion}</p>
+  </div>
+</div>

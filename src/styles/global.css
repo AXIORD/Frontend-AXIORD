@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blanco: #FFFFFF;
+  --color-papel: #F5F7FA;
+  --color-borde: #E5E7EB;
+  --color-grafito: #4B5262;
+  --color-tinta: #0E1219;
+  --color-negro: #070A0F;
+  --color-azul: #1E40AF;
+  --color-cobalto: #172554;
+
+  --font-display: "Cabinet Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-blanco);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-blanco);
+    color: var(--color-tinta);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: var(--color-azul);
+    color: var(--color-blanco);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Header transparente sobre el banner -> blanco sólido al hacer scroll */
+.axiord-header {
+  transition: background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.axiord-header[data-transparent="true"][data-scrolled="false"] {
+  background-color: transparent;
+  color: var(--color-blanco);
+}
+
+.axiord-header[data-transparent="true"][data-scrolled="false"] .header-cta {
+  background-color: var(--color-blanco);
+  color: var(--color-tinta);
+}
+
+.axiord-header[data-transparent="true"][data-scrolled="false"] .header-cta:hover {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+.axiord-header[data-scrolled="true"],
+.axiord-header[data-transparent="false"] {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  color: var(--color-tinta);
+  box-shadow: 0 1px 18px rgba(14, 18, 25, 0.06);
+}
+
+.axiord-header[data-menu-open="true"] {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  color: var(--color-blanco) !important;
+}
+
+.axiord-header[data-scrolled="true"] .header-cta,
+.axiord-header[data-transparent="false"] .header-cta {
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+}
+
+.axiord-header[data-scrolled="true"] .header-cta:hover,
+.axiord-header[data-transparent="false"] .header-cta:hover {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+#menu-drawer-toggle[aria-expanded="true"] [data-bar="top"] {
+  transform: translateY(3.5px) rotate(45deg);
+}
+#menu-drawer-toggle[aria-expanded="true"] [data-bar="bottom"] {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* Indicadores minimalistas del carrusel Hero */
+[data-hero-dot] {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.35);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+[data-hero-dot][data-active="true"] {
+  width: 1.75rem;
+  background-color: var(--color-blanco);
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-220%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

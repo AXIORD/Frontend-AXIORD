@@ -1,0 +1,292 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { ServiciosShowcase } from "@/components/interactive/ServiciosShowcase";
+import { etapasProceso, marca, servicios } from "@/data/axiord";
+---
+
+<Layout
+  titulo="AXIORD"
+  descripcion={marca.descripcion}
+  activa="inicio"
+  headerTransparent={true}
+>
+  <!-- 1. HERO FULL-SCREEN CON CARRUSEL EDITORIAL Y HEADER TRANSPARENTE -->
+  <section
+    id="hero-carousel"
+    aria-label="Presentación AXIORD"
+    class="relative min-h-[100dvh] w-full flex items-center bg-tinta text-blanco overflow-hidden pt-20 pb-24"
+  >
+    <div class="absolute inset-0">
+      <img
+        data-hero-slide
+        src="/media/hero-1.webp"
+        alt="Ingenieros de AXIORD analizando arquitectura de sistemas web"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover object-[70%_center] lg:object-center transition-[opacity,transform] duration-[900ms,5500ms] ease-out opacity-100"
+      />
+      <img
+        data-hero-slide
+        src="/media/hero-2.webp"
+        alt="Plataforma web y tablero operativo desarrollado por AXIORD"
+        loading="eager"
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-[70%_center] lg:object-center transition-[opacity,transform] duration-[900ms,5500ms] ease-out opacity-0"
+      />
+      <img
+        data-hero-slide
+        src="/media/hero-3.webp"
+        alt="Equipo de ingeniería de software trabajando en el estudio AXIORD"
+        loading="eager"
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-[70%_center] lg:object-center transition-[opacity,transform] duration-[900ms,5500ms] ease-out opacity-0"
+      />
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 pointer-events-none"
+      style="background: linear-gradient(90deg, rgba(14,18,25,0.88) 0%, rgba(14,18,25,0.56) 46%, rgba(14,18,25,0.14) 100%), linear-gradient(180deg, rgba(14,18,25,0.28) 0%, rgba(14,18,25,0) 30%, rgba(14,18,25,0.58) 100%);"
+    ></div>
+
+    <div class="relative z-10 w-full px-6 sm:px-12 lg:px-24 xl:px-32">
+      <div class="max-w-2xl text-left space-y-5 sm:space-y-6">
+        <h1
+          data-hero-enter
+          class="font-display font-extrabold text-[clamp(2.35rem,5.8vw,5.2rem)] leading-[0.98] tracking-[-0.03em] text-blanco"
+        >
+          Sistemas web a medida para tu empresa.
+        </h1>
+        <p
+          data-hero-enter
+          class="text-base sm:text-xl font-medium text-blanco/82 max-w-lg leading-relaxed"
+        >
+          Analizamos cómo opera tu negocio y construimos aplicativos claros, escalables y duraderos.
+        </p>
+        <div data-hero-enter class="pt-2">
+          <a
+            href="#servicios"
+            data-magnetic
+            class="inline-flex items-center justify-center px-8 h-12 rounded-full bg-blanco text-tinta text-sm font-bold hover:bg-azul hover:text-blanco transition-colors"
+          >
+            Ver servicios
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Puntos simples del carrusel -->
+    <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2.5">
+      <button
+        type="button"
+        data-hero-dot
+        data-active="true"
+        aria-pressed="true"
+        aria-label="Imagen 1"
+        class="cursor-pointer"
+      ></button>
+      <button
+        type="button"
+        data-hero-dot
+        data-active="false"
+        aria-pressed="false"
+        aria-label="Imagen 2"
+        class="cursor-pointer"
+      ></button>
+      <button
+        type="button"
+        data-hero-dot
+        data-active="false"
+        aria-pressed="false"
+        aria-label="Imagen 3"
+        class="cursor-pointer"
+      ></button>
+    </div>
+  </section>
+
+  <!-- 2. QUÉ CONSTRUIMOS (ESTILO AUTONO INTERACTIVO) -->
+  <section id="servicios" class="bg-blanco text-tinta py-24 sm:py-32 px-6 sm:px-10 scroll-mt-20">
+    <ServiciosShowcase client:load servicios={servicios} />
+  </section>
+
+  <!-- 3. BLOQUE OSCURO PUNTUAL: CÓMO TRABAJAMOS (AXIOMA + ORDEN) -->
+  <section id="vision" class="bg-tinta text-blanco py-24 sm:py-32 px-6 sm:px-10 scroll-mt-20">
+    <div class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-6 order-2 lg:order-1">
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-negro" data-reveal-img>
+          <img
+            src="/media/filosofia.webp"
+            alt="Ingenieros de AXIORD planificando arquitectura de sistemas"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 order-1 lg:order-2 space-y-8" data-reveal>
+        <div class="space-y-4">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-blanco/55">
+            Axioma + Orden
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.02] text-blanco">
+            Software diseñado desde la lógica y la estructura de tu negocio.
+          </h2>
+          <p class="text-base text-blanco/75 leading-relaxed max-w-[46ch]">
+            Antes de programar una pantalla entendemos tus flujos reales, ordenamos tus datos y construimos una arquitectura estable que tu equipo adopta sin fricción.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-blanco/15">
+          <div class="space-y-1.5">
+            <p class="font-display font-extrabold text-lg text-blanco">
+              AXI · {marca.axi.origen}
+            </p>
+            <p class="text-sm text-blanco/65 leading-relaxed">
+              {marca.axi.texto}
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <p class="font-display font-extrabold text-lg text-blanco">
+              ORD · {marca.ord.origen}
+            </p>
+            <p class="text-sm text-blanco/65 leading-relaxed">
+              {marca.ord.texto}
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <a
+            href="/nosotros/"
+            data-magnetic
+            class="inline-flex items-center gap-3 px-7 h-11 rounded-full bg-blanco text-tinta text-sm font-bold hover:bg-azul hover:text-blanco transition-colors"
+          >
+            Conocer al equipo y valores →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CÓMO TRABAJAMOS (INTERACTIVO POR ETAPAS CON GSAP) -->
+  <section class="bg-papel text-tinta py-24 sm:py-32 px-6 sm:px-10">
+    <div id="proceso-interactivo" class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 space-y-8" data-reveal>
+        <div class="space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-grafito">
+            Metodología
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.02] text-tinta">
+            Cómo trabajamos
+          </h2>
+        </div>
+
+        <div class="space-y-1">
+          {etapasProceso.map((etapa, idx) => {
+            const active = idx === 0;
+            return (
+              <button
+                type="button"
+                data-proceso-btn
+                data-active={String(active)}
+                aria-pressed={active ? "true" : "false"}
+                class:list={[
+                  "w-full text-left px-5 py-4 rounded-xl transition-all flex items-center justify-between gap-4 cursor-pointer",
+                  active
+                    ? "bg-blanco text-tinta shadow-xs border border-borde"
+                    : "text-grafito hover:text-tinta hover:bg-blanco/60 border border-transparent",
+                ]}
+              >
+                <span class="flex items-baseline gap-4">
+                  <span
+                    data-proceso-num
+                    class:list={[
+                      "font-mono text-xs font-bold",
+                      active ? "text-tinta" : "text-grafito/60",
+                    ]}
+                  >
+                    {etapa.numero}
+                  </span>
+                  <span class="font-display font-extrabold text-lg sm:text-xl">
+                    {etapa.titulo}
+                  </span>
+                </span>
+                <span
+                  data-proceso-dot
+                  class:list={[
+                    "h-2 w-2 rounded-full transition-colors",
+                    active ? "bg-azul" : "bg-borde",
+                  ]}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="bg-blanco border border-borde rounded-2xl p-6 sm:p-10 lg:p-12 min-h-[20rem] sm:min-h-[22rem] flex flex-col justify-between gap-8 sm:gap-10">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-semibold text-grafito" data-proceso-counter>
+                Etapa 1 de {etapasProceso.length}
+              </span>
+            </div>
+
+            {etapasProceso.map((etapa, idx) => (
+              <div data-proceso-panel hidden={idx !== 0} class="space-y-4">
+                <span class="block font-display font-extrabold text-6xl sm:text-7xl leading-none text-tinta/12">
+                  {etapa.numero}
+                </span>
+                <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-tinta">
+                  {etapa.titulo}
+                </h3>
+                <p class="text-base sm:text-lg text-grafito leading-relaxed max-w-[52ch]">
+                  {etapa.texto}
+                </p>
+                <div class="pt-4">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-grafito">
+                    Entregable de etapa
+                  </p>
+                  <p class="text-sm font-bold text-tinta mt-0.5">
+                    {etapa.salida}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="pt-6 border-t border-borde flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                data-proceso-prev
+                data-magnetic
+                aria-label="Etapa anterior"
+                class="w-10 h-10 rounded-full border border-borde flex items-center justify-center text-tinta hover:border-tinta transition-colors cursor-pointer"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                data-proceso-next
+                data-magnetic
+                aria-label="Siguiente etapa"
+                class="w-10 h-10 rounded-full border border-borde flex items-center justify-center text-tinta hover:border-tinta transition-colors cursor-pointer"
+              >
+                →
+              </button>
+            </div>
+
+            <a
+              href="/contacto/"
+              data-magnetic
+              class="inline-flex items-center justify-center px-6 h-10 rounded-full bg-tinta text-blanco text-xs font-bold hover:bg-azul transition-colors"
+            >
+              Solicitar diagnóstico
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

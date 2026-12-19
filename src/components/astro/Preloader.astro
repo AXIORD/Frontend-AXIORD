@@ -1,0 +1,62 @@
+<div
+  id="axiord-preloader"
+  aria-hidden="true"
+  class="fixed inset-0 z-[100] bg-tinta/72 backdrop-blur-2xl text-blanco flex items-center justify-center px-6 select-none touch-none overscroll-none"
+>
+  <div class="flex flex-col items-center gap-5">
+    <svg
+      id="axiord-preloader-iso"
+      viewBox="0 0 951 871"
+      class="w-16 sm:w-20 text-blanco opacity-0"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g id="axiord-preloader-base">
+        <use href="#axiord-iso-base" width="951" height="871"></use>
+      </g>
+      <g id="axiord-preloader-accent">
+        <use href="#axiord-iso-accent" width="951" height="871"></use>
+      </g>
+    </svg>
+
+    <div class="overflow-hidden">
+      <span
+        id="axiord-preloader-word"
+        class="block font-display font-extrabold text-xl sm:text-2xl tracking-[0.45em] uppercase text-blanco opacity-0 translate-y-4"
+      >
+        AXIORD
+      </span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById("axiord-preloader");
+    if (!el) return;
+    try {
+      if (
+        sessionStorage.getItem("axiord_entered") === "1" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        el.style.display = "none";
+        return;
+      }
+    } catch (_) {}
+
+    document.documentElement.style.overflow = "hidden";
+    if (document.body) document.body.style.overflow = "hidden";
+
+    window.setTimeout(function () {
+      if (el.style.display !== "none") {
+        el.style.display = "none";
+        document.documentElement.style.overflow = "";
+        if (document.body) document.body.style.overflow = "";
+        try {
+          sessionStorage.setItem("axiord_entered", "1");
+        } catch (_) {}
+      }
+    }, 2600);
+  })();
+</script>

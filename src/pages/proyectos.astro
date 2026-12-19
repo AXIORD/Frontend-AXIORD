@@ -1,0 +1,394 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const proyectoActual = {
+  numero: "01",
+  nombre: "CaMarket",
+  estado: "Pre-lanzamiento",
+  categoria: "E-commerce · Cañete, Perú",
+  url: "https://www.camarket.online/",
+  descripcion:
+    "Tienda de comercio electrónico pensada para vender todo tipo de productos en la provincia de Cañete. La plataforma web ya está construida a nivel de diseño, catálogo y flujo de compra, lista para activarse al contar con el inventario inicial.",
+  capacidades: [
+    "Catálogo para todo tipo de productos",
+    "Carrito y delivery local en Cañete",
+    "Checkout integrado con MercadoPago",
+  ],
+};
+
+const modulos = [
+  {
+    id: "catalogo",
+    numero: "01",
+    titulo: "Catálogo Multiproducto",
+    resumen:
+      "Estructura pensada para organizar todo tipo de categorías y productos, con fichas claras, filtros rápidos y precios actualizables.",
+    puntos: ["Múltiples categorías", "Fichas de producto", "Vista optimizada móvil"],
+  },
+  {
+    id: "pedidos",
+    numero: "02",
+    titulo: "Carrito & Envíos Locales",
+    resumen:
+      "Flujo de compra diseñado para recibir pedidos y coordinar entregas dentro de la provincia de Cañete.",
+    puntos: ["Resumen de compra", "Cobertura en Cañete", "Registro de orden"],
+  },
+  {
+    id: "pagos",
+    numero: "03",
+    titulo: "Pagos & Lanzamiento",
+    resumen:
+      "Integración de pagos con MercadoPago y base lista para poner la tienda en marcha apenas se adquiera el stock inicial.",
+    puntos: ["Checkout con MercadoPago", "Validación de estado", "Lista para operar"],
+  },
+];
+---
+
+<Layout
+  titulo="Proyectos | AXIORD"
+  descripcion="Proyectos y plataformas web desarrolladas por AXIORD, incluyendo CaMarket (camarket.online)."
+  activa="proyectos"
+  headerTransparent={true}
+>
+  <!-- BANNER FOTOGRÁFICO PROPIO DE PROYECTOS CON SELECTOR -->
+  <section class="relative min-h-[23rem] sm:h-[25rem] w-full flex items-end bg-tinta text-blanco overflow-hidden pt-24 sm:pt-20 pb-10 sm:pb-12 px-6 sm:px-10">
+    <img
+      src="/media/hero-2.webp"
+      alt="Plataformas y tableros web AXIORD"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(14,18,25,0.92) 0%, rgba(14,18,25,0.68) 55%, rgba(14,18,25,0.35) 100%), linear-gradient(180deg, rgba(14,18,25,0.45) 0%, rgba(14,18,25,0.75) 100%);"
+    ></div>
+
+    <div class="relative z-10 max-w-[82rem] mx-auto w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-blanco/65">
+          Portafolio
+        </p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] leading-[0.98] tracking-[-0.03em] text-blanco">
+          Proyectos AXIORD
+        </h1>
+      </div>
+
+      <!-- Selector horizontal listo para más proyectos sin alargar la página -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-proyecto-tab="camarket"
+          aria-pressed="true"
+          class="px-4 py-2 rounded-full bg-blanco text-tinta text-xs font-bold transition-colors cursor-pointer"
+        >
+          {proyectoActual.numero} · {proyectoActual.nombre}
+        </button>
+        <button
+          type="button"
+          data-proyecto-tab="proximos"
+          aria-pressed="false"
+          class="px-4 py-2 rounded-full border border-blanco/25 bg-tinta/40 backdrop-blur-xs text-xs font-semibold text-blanco/80 hover:border-blanco hover:text-blanco transition-colors cursor-pointer"
+        >
+          02 · Próximos proyectos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCENARIO COMPACTO (INFO IZQUIERDA + VISOR EN VIVO DERECHA) -->
+  <section id="proyectos-page" class="bg-blanco text-tinta py-12 sm:py-16 px-6 sm:px-10">
+    <div id="camarket-showcase" data-proyecto-panel="camarket" class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <!-- Info compacta del proyecto activo -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-grafito">
+              {proyectoActual.numero} · {proyectoActual.estado}
+            </span>
+            <span class="text-xs font-semibold text-grafito">
+              {proyectoActual.categoria}
+            </span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-tinta">
+            {proyectoActual.nombre}
+          </h2>
+          <p class="text-sm sm:text-base text-grafito leading-relaxed">
+            {proyectoActual.descripcion}
+          </p>
+        </div>
+
+        <ul class="space-y-2 pt-4 border-t border-borde text-sm font-medium text-tinta">
+          {proyectoActual.capacidades.map((cap) => (
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-tinta shrink-0"></span>
+              <span>{cap}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a
+            href={proyectoActual.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            class="inline-flex items-center justify-center px-6 h-11 rounded-full bg-tinta text-blanco text-xs font-bold hover:bg-azul transition-colors"
+          >
+            Abrir camarket.online ↗
+          </a>
+          <a
+            href="/contacto/"
+            data-magnetic
+            class="inline-flex items-center justify-center px-5 h-11 rounded-full border border-borde text-tinta text-xs font-bold hover:border-tinta transition-colors"
+          >
+            Cotizar similar →
+          </a>
+        </div>
+      </div>
+
+      <!-- Visor interactivo compacto -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-papel border border-borde">
+            <button
+              type="button"
+              data-camarket-tab="desktop"
+              aria-pressed="true"
+              class="inline-flex items-center gap-2 px-4 h-9 rounded-full text-xs font-bold transition-colors cursor-pointer bg-tinta text-blanco"
+            >
+              Vista Web
+            </button>
+            <button
+              type="button"
+              data-camarket-tab="mobile"
+              aria-pressed="false"
+              class="inline-flex items-center gap-2 px-4 h-9 rounded-full text-xs font-bold transition-colors cursor-pointer text-grafito hover:text-tinta"
+            >
+              Vista Móvil
+            </button>
+            <button
+              type="button"
+              data-camarket-tab="modulos"
+              aria-pressed="false"
+              class="inline-flex items-center gap-2 px-4 h-9 rounded-full text-xs font-bold transition-colors cursor-pointer text-grafito hover:text-tinta"
+            >
+              Arquitectura
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span data-camarket-size class="text-xs font-mono text-grafito hidden sm:inline">
+              100%
+            </span>
+            <button
+              type="button"
+              data-camarket-expand
+              aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full border border-borde bg-blanco text-xs font-bold text-tinta hover:border-tinta transition-colors cursor-pointer"
+            >
+              Ampliar ↗
+            </button>
+          </div>
+        </div>
+
+        <div data-camarket-backdrop hidden class="fixed inset-0 z-[85] bg-negro/80 backdrop-blur-md"></div>
+
+        <div data-camarket-shell class="rounded-2xl bg-tinta border border-tinta overflow-hidden shadow-lg">
+          <div class="px-4 py-3 border-b border-blanco/10 flex items-center justify-between gap-4 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-blanco/20"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-blanco/20"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-blanco/20"></span>
+            </div>
+            <div class="px-3.5 py-0.5 rounded-full bg-blanco/8 text-[11px] font-mono text-blanco/70 truncate max-w-[180px] sm:max-w-sm">
+              {proyectoActual.url}
+            </div>
+            <button
+              type="button"
+              data-camarket-close
+              hidden
+              class="px-3 py-1 rounded-full bg-blanco/12 text-[11px] font-bold text-blanco hover:bg-blanco hover:text-tinta transition-colors cursor-pointer"
+            >
+              Cerrar ✕
+            </button>
+          </div>
+
+          <!-- Vista Web / Móvil -->
+          <div data-camarket-iframe-wrap class="bg-[#090C11] flex flex-col items-center justify-center p-2 sm:p-4 min-h-[380px] sm:min-h-[460px]">
+            <div
+              data-camarket-frame
+              class="bg-blanco overflow-hidden transition-all duration-500 w-full rounded-lg h-[380px] sm:h-[460px] flex flex-col"
+            >
+              <div data-camarket-notch hidden class="h-5 bg-[#1F2633] flex items-center justify-center shrink-0">
+                <span class="w-14 h-1 rounded-full bg-blanco/20"></span>
+              </div>
+              <iframe
+                src={proyectoActual.url}
+                title="Vista en vivo de CaMarket (camarket.online)"
+                class="w-full flex-1 h-full border-0"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Vista Arquitectura / Módulos -->
+          <div data-camarket-modulos hidden class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch bg-tinta text-blanco min-h-[460px]">
+            <div class="md:col-span-5 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                {modulos.map((m, i) => {
+                  const active = i === 0;
+                  return (
+                    <button
+                      type="button"
+                      data-camarket-mod-btn
+                      aria-pressed={active ? "true" : "false"}
+                      class:list={[
+                        "w-full text-left px-4 py-3.5 rounded-xl transition-all flex items-center justify-between gap-3 cursor-pointer",
+                        active
+                          ? "bg-blanco/12 text-blanco border border-blanco/25 translate-x-1"
+                          : "text-blanco/55 hover:text-blanco hover:bg-blanco/5 border border-transparent",
+                      ]}
+                    >
+                      <span class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs">{m.numero}</span>
+                        <span class="font-display font-extrabold text-base">{m.titulo}</span>
+                      </span>
+                      <span
+                        data-camarket-mod-dot
+                        class:list={["w-2 h-2 rounded-full", active ? "bg-blanco" : "bg-blanco/20"]}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-blanco/[0.03] border border-blanco/10 space-y-1.5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-blanco/45">
+                  Flujo del sistema
+                </p>
+                <div class="flex items-center gap-2 text-xs font-semibold flex-wrap">
+                  <span data-camarket-flow class="text-blanco underline underline-offset-4">Catálogo</span>
+                  <span class="text-blanco/30">→</span>
+                  <span data-camarket-flow class="text-blanco/50">Pedido &amp; Cañete</span>
+                  <span class="text-blanco/30">→</span>
+                  <span data-camarket-flow class="text-blanco/50">MercadoPago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7">
+              {modulos.map((m, i) => (
+                <div
+                  data-camarket-mod-panel
+                  hidden={i !== 0}
+                  class="rounded-xl bg-blanco/[0.04] border border-blanco/10 p-6 sm:p-8 h-full flex flex-col justify-between gap-6"
+                >
+                  <div class="space-y-4">
+                    <span class="font-mono text-xs text-blanco/50">{m.numero} · MÓDULO</span>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-blanco">
+                      {m.titulo}
+                    </h3>
+                    <p class="text-sm sm:text-base text-blanco/75 leading-relaxed">
+                      {m.resumen}
+                    </p>
+                  </div>
+
+                  <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-blanco/10">
+                    {m.puntos.map((p) => (
+                      <li class="text-xs font-semibold text-blanco/85 bg-blanco/5 rounded-lg px-3 py-2.5 border border-blanco/10">
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 02: PRÓXIMOS PROYECTOS -->
+    <div data-proyecto-panel="proximos" hidden class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="lg:col-span-4 space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-grafito">02 · En camino</span>
+            <span class="text-xs font-semibold text-grafito">AXIORD</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-tinta">
+            Próximos proyectos
+          </h2>
+          <p class="text-sm sm:text-base text-grafito leading-relaxed">
+            Estamos cerrando nuevos sistemas web a medida y portales operativos que iremos publicando aquí conforme entren a producción.
+          </p>
+        </div>
+
+        <ul class="space-y-2 pt-4 border-t border-borde text-sm font-medium text-tinta">
+          <li class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-tinta shrink-0"></span>
+            <span>Sistemas de control interno y pedidos</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-tinta shrink-0"></span>
+            <span>Portales de gestión por roles</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-tinta shrink-0"></span>
+            <span>Integraciones con APIs externas</span>
+          </li>
+        </ul>
+
+        <div class="pt-2">
+          <a
+            href="/contacto/"
+            data-magnetic
+            class="inline-flex items-center justify-center px-6 h-11 rounded-full bg-tinta text-blanco text-xs font-bold hover:bg-azul transition-colors"
+          >
+            Proponer tu proyecto →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="rounded-2xl bg-tinta text-blanco border border-tinta p-6 sm:p-12 sm:min-h-[460px] flex flex-col justify-between gap-8">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-blanco/50">ROADMAP · PORTAFOLIO</span>
+            <span class="px-3 py-1 rounded-full border border-blanco/15 text-[11px] font-semibold text-blanco/75">
+              En preparación
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="p-6 rounded-xl bg-blanco/[0.04] border border-blanco/10 space-y-2.5">
+              <span class="font-mono text-xs text-blanco/45">PRÓXIMO · 02</span>
+              <h3 class="font-display font-extrabold text-xl text-blanco">
+                Plataforma de gestión operativa
+              </h3>
+              <p class="text-sm text-blanco/65 leading-relaxed">
+                Control de inventarios, flujo de aprobaciones y reportes por área para reemplazar hojas de cálculo.
+              </p>
+            </div>
+            <div class="p-6 rounded-xl bg-blanco/[0.04] border border-blanco/10 space-y-2.5">
+              <span class="font-mono text-xs text-blanco/45">PRÓXIMO · 03</span>
+              <h3 class="font-display font-extrabold text-xl text-blanco">
+                Portal de clientes y seguimiento
+              </h3>
+              <p class="text-sm text-blanco/65 leading-relaxed">
+                Acceso web por usuario para consultar estados, comprobantes y notificaciones en tiempo real.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-blanco/10 flex flex-wrap items-center justify-between gap-4 text-xs text-blanco/55">
+            <span>Cada caso se publica con enlace y arquitectura real al salir a producción.</span>
+            <a href="/contacto/" class="font-bold text-blanco hover:underline">
+              ¿El tuyo puede ser el siguiente? →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
