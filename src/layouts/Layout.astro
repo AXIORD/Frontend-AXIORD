@@ -30,17 +30,27 @@ const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const ogImageURL = new URL("/brand/logo-azul.png", siteBase);
 const schemaOrg = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: marca.nombre,
-  url: siteBase.toString(),
-  logo: ogImageURL.toString(),
-  email: marca.correo,
-  description: marca.descripcion,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Cañete",
-    addressCountry: "PE",
-  },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: marca.nombre,
+      alternateName: ["Axiord", "AXIORD Perú"],
+      url: siteBase.toString(),
+    },
+    {
+      "@type": "Organization",
+      name: marca.nombre,
+      url: siteBase.toString(),
+      logo: ogImageURL.toString(),
+      email: marca.correo,
+      description: marca.descripcion,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Cañete",
+        addressCountry: "PE",
+      },
+    },
+  ],
 };
 ---
 
@@ -67,7 +77,14 @@ const schemaOrg = {
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="application-name" content="AXIORD" />
+    <meta name="apple-mobile-web-app-title" content="AXIORD" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
 
