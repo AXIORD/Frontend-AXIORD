@@ -1,0 +1,24 @@
+---
+import { marca } from "@/data/axiord";
+
+const whatsappHref = `https://wa.me/${marca.whatsapp.numero}?text=${encodeURIComponent(marca.whatsapp.mensaje)}`;
+---
+
+<a
+  href={whatsappHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribir por WhatsApp a AXIORD"
+  class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 h-12 sm:h-12 px-3.5 sm:px-4 rounded-full bg-tinta text-blanco border border-blanco/12 shadow-[0_10px_28px_-6px_rgba(14,18,25,0.45)] hover:bg-[#16a34a] hover:border-[#16a34a] hover:-translate-y-0.5 transition-all duration-200 group"
+>
+  <svg
+    viewBox="0 0 24 24"
+    class="w-5 h-5 fill-current shrink-0 text-[#25D366] group-hover:text-white transition-colors"
+    aria-hidden="true"
+  >
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.21c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.83-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+  </svg>
+  <span class="hidden sm:inline text-xs font-bold tracking-wide whitespace-nowrap">
+    WhatsApp
+  </span>
+</a>

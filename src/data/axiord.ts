@@ -41,10 +41,15 @@ export const marca = {
   nombre: "AXIORD",
   formula: "Axioma + Orden",
   descripcion:
-    "AXIORD es un equipo de seis personas en Cañete, Perú. Analizamos cómo opera una empresa y construimos aplicativos web a medida para ese flujo de trabajo.",
+    "Desarrollo de software, aplicativos web y móviles a medida para empresas en Cañete y Lima Sur. Analizamos cómo opera tu negocio para crear sistemas claros y escalables.",
   ubicacion: "Cañete, Perú",
   correo: "contacto@axiord.website",
-  horario: { inicio: 9, fin: 18, dias: "Lun–Vie" },
+  whatsapp: {
+    numero: "51913365766",
+    display: "+51 913 365 766",
+    mensaje: "Hola quisiera agendar una reunión para conocer más sobre AXIORD y sus servicios.",
+  },
+  horario: { inicio: 12, fin: 18, dias: "Lun–Vie" },
   axi: {
     origen: "Axioma",
     texto: "Principios fundamentales, lógica, razonamiento y precisión.",
