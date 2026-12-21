@@ -25,7 +25,7 @@ const {
   preloadImage,
 } = Astro.props;
 
-const siteBase = Astro.site ?? "https://axiord.vercel.app";
+const siteBase = Astro.site ?? "https://axiord.website";
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const ogImageURL = new URL("/brand/logo-azul.png", siteBase);
 const schemaOrg = {
