@@ -43,7 +43,7 @@ export const marca = {
   descripcion:
     "AXIORD es un equipo de seis personas en Cañete, Perú. Analizamos cómo opera una empresa y construimos aplicativos web a medida para ese flujo de trabajo.",
   ubicacion: "Cañete, Perú",
-  correo: "axiord.contacto@gmail.com",
+  correo: "contacto@axiord.website",
   horario: { inicio: 9, fin: 18, dias: "Lun–Vie" },
   axi: {
     origen: "Axioma",
