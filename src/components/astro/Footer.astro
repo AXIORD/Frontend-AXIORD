@@ -12,7 +12,7 @@ import { marca, navegacion, servicios } from "@/data/axiord";
           <span class="font-semibold text-base tracking-[0.28em] uppercase">AXIORD</span>
         </a>
         <p class="text-sm text-grafito leading-relaxed max-w-[36ch]">
-          Análisis de sistemas y aplicativos web a medida. {marca.ubicacion}.
+          Desarrollo de software, aplicativos web y móviles a medida en Cañete y Lima Sur.
         </p>
       </div>
 
@@ -47,6 +47,14 @@ import { marca, navegacion, servicios } from "@/data/axiord";
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 md:block md:space-y-2">
           <a href={`mailto:${marca.correo}`} class="font-medium text-tinta hover:text-azul transition-colors whitespace-nowrap">
             {marca.correo}
+          </a>
+          <a
+            href={`https://wa.me/${marca.whatsapp.numero}?text=${encodeURIComponent(marca.whatsapp.mensaje)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block font-medium text-tinta/85 hover:text-[#16a34a] transition-colors whitespace-nowrap"
+          >
+            WhatsApp: {marca.whatsapp.display}
           </a>
           <p class="text-grafito">{marca.ubicacion}</p>
         </div>

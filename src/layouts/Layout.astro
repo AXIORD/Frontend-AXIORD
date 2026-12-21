@@ -5,6 +5,7 @@ import Header from "@/components/astro/Header.astro";
 import Footer from "@/components/astro/Footer.astro";
 import Preloader from "@/components/astro/Preloader.astro";
 import IsotipoSprite from "@/components/astro/IsotipoSprite.astro";
+import WhatsAppButton from "@/components/astro/WhatsAppButton.astro";
 import { marca } from "@/data/axiord";
 
 interface Props {
@@ -46,9 +47,11 @@ const schemaOrg = {
       description: marca.descripcion,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Cañete",
+        addressLocality: "San Vicente de Cañete",
+        addressRegion: "Lima",
         addressCountry: "PE",
       },
+      areaServed: ["Cañete", "Lima Sur", "Perú"],
     },
   ],
 };
@@ -117,6 +120,7 @@ const schemaOrg = {
     </main>
 
     <Footer />
+    <WhatsAppButton />
 
     <script>
       import { initAxiordMotion } from "@/scripts/motion";
