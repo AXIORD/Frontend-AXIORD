@@ -120,6 +120,7 @@ export const integrantes: Integrante[] = [
   { id: 4, nombre: "Hugo", slug: "hugo", iniciales: "H", rol: "Análisis y desarrollo de software" },
   { id: 5, nombre: "Roberto", slug: "roberto", iniciales: "R", rol: "Análisis y desarrollo de software" },
   { id: 6, nombre: "Jeanpier", slug: "jeanpier", iniciales: "J", rol: "Análisis y desarrollo de software" },
+  { id: 7, nombre: "Carlos", slug: "carlos", iniciales: "C", rol: "Análisis y desarrollo de software" },
 ];
 
 export const servicios: Servicio[] = [
