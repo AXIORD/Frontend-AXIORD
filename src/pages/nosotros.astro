@@ -18,7 +18,7 @@ const equipo = integrantes.map((p) => {
 
 <Layout
   titulo="Nosotros | AXIORD"
-  descripcion="Equipo de desarrollo de software en Cañete, Perú. Conoce AXIORD (Axioma + Orden), nuestros 6 valores y los 6 integrantes."
+  descripcion={`Equipo de desarrollo de software en Cañete, Perú. Conoce AXIORD (Axioma + Orden), nuestros 6 valores y los ${equipo.length} integrantes.`}
   activa="nosotros"
   headerTransparent={true}
   preloadImage="/media/hero-3.webp"
@@ -124,7 +124,7 @@ const equipo = integrantes.map((p) => {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
         <div class="space-y-2">
           <p class="text-xs font-bold uppercase tracking-[0.22em] text-grafito">
-            Equipo · 06 Integrantes
+            Equipo · {String(equipo.length).padStart(2, "0")} Integrantes
           </p>
           <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-tinta">
             Quienes construyen tu sistema
@@ -215,7 +215,9 @@ const equipo = integrantes.map((p) => {
                   </h3>
                   <p class="text-sm text-grafito">{p.rol}</p>
                 </div>
-                <span class="font-mono text-xs text-grafito/60">0{i + 1} / 06</span>
+                <span class="font-mono text-xs text-grafito/60">
+                  {String(i + 1).padStart(2, "0")} / {String(equipo.length).padStart(2, "0")}
+                </span>
               </figcaption>
             </figure>
           ))}
